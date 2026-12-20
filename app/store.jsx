@@ -81,6 +81,22 @@ export function Motion() {
   return null;
 }
 export default function Store({ children }) {
+  useEffect(() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    function lift(event) {
+      if (event.pointerType !== "touch" || reduced.matches) return;
+      const control = event.target.closest(
+        ".btn, .bag, .chapters button, .view-list button, .places button",
+      );
+      if (!control || control.disabled) return;
+      control.animate(
+        [{ translate: "0 0" }, { translate: "0 -4px" }, { translate: "0 0" }],
+        { duration: 320, easing: "ease-out" },
+      );
+    }
+    document.addEventListener("pointerdown", lift, { passive: true });
+    return () => document.removeEventListener("pointerdown", lift);
+  }, []);
   const [qty, setQty] = useState(0),
     [open, setOpen] = useState(false);
   useEffect(() => {

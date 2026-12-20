@@ -111,25 +111,15 @@ try {
   await page.getByRole("button", { name: "Polur", exact: true }).click();
   await page.getByText(/Delivery available in Polur/).waitFor();
   await page.locator(".coverage").screenshot({ path: ".tools/coverage.png" });
-  const recipe = page.locator("#preparation video");
+  const recipe = page.locator("#preparation .chapters");
   await recipe.scrollIntoViewIfNeeded();
-  await page.waitForFunction(
-    () => document.querySelector("#preparation video").currentTime > 0.3,
-  );
-  await recipe.evaluate((v) => (v.playbackRate = 3));
-  await page.waitForFunction(
-    () => document.querySelector("#preparation video").ended,
-  );
-  assert.equal(await recipe.evaluate((v) => v.duration), 16);
+  const steps = recipe.locator("button");
+  await steps.first().click();
+  for (let i = 0; i < 4; i++) {
+    await steps.nth(i).locator(".recipe-progress").waitFor({ state: "visible" });
+  }
   await page.getByRole("button", { name: "Stir well" }).click();
-  assert.ok(
-    await recipe.evaluate((v) => v.currentTime >= 8 && v.currentTime < 13),
-  );
-  await recipe.evaluate((v) => {
-    v.currentTime = 5;
-    v.pause();
-  });
-  await page.waitForTimeout(300);
+  assert.equal(await steps.nth(2).getAttribute("aria-pressed"), "true");
   await page.locator("#preparation").screenshot({ path: ".tools/recipe.png" });
   await page.getByText("Explore the INJ showroom concept").click();
   await page.getByText("Add to Cart", { exact: true }).click();

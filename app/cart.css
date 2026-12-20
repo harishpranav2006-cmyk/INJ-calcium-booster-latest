@@ -17,7 +17,7 @@
   top: 0;
   height: 100vh;
   width: min(440px, 100%);
-  background: #fff;
+  background: var(--cream);
   z-index: 1101;
   transform: translateX(105%);
   transition: 0.3s;
@@ -79,7 +79,7 @@
 }
 .cart-qty button {
   border: 1px solid var(--light-green-border);
-  background: white;
+  background: var(--cream);
   border-radius: 8px;
   padding: 4px 10px;
   cursor: pointer;
