@@ -1,3 +1,9 @@
 /data/
 __pycache__/
 *.pyc
+
+node_modules/
+.next/
+.tools/
+*.log
+*.blend1
