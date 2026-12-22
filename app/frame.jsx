@@ -71,17 +71,12 @@ export function Header({ qty, setOpen }) {
     </>
   );
 }
-const supportEmail = "academykingspark@gmail.com";
-export function SupportEmail({ children }) {
-  return <a href={`mailto:${supportEmail}`}>{children ?? supportEmail}</a>;
-}
 export function Footer() {
   return (
     <footer>
       <div className="wrap row">
         <Logo />
         <small>© {new Date().getFullYear()} INJ EXPORTS</small>
-        <SupportEmail>Email us</SupportEmail>
         <a href="/#faq">FAQ</a>
         <a href="/#gallery">Gallery</a>
         <a href="/customer-login">Customer Login</a>

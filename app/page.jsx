@@ -1,4 +1,3 @@
-import { SupportEmail } from "./frame";
 import Preparation from "./preparation";
 import { Studio, Film, Coverage } from "./studio";
 import { Buy, Motion } from "./store";
@@ -261,9 +260,6 @@ export default function Home() {
           </div>
           <div className="enquiry-card">
             <h3>Delivery, partnerships &amp; feedback</h3>
-            <p>
-              Email <SupportEmail /> or save an enquiry below.
-            </p>
             <Enquiry />
           </div>
         </div>
