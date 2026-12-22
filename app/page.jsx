@@ -67,25 +67,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="wrap band order-panel" id="product">
-        <Studio />
-        <div className="order-copy">
-          <small>Nutrition powder · 250 g</small>
-          <h2>INJ Calcium Booster</h2>
-          <p>
-            Mix 25 g of powder with 250 ml of milk. Each pack makes ten
-            servings.
-          </p>
-          <div className="purchase">
-            ₹{product.price} <span>per pack</span>
-          </div>
-          <Buy />
-          <p className="shipping">Delivery across Tiruvannamalai district</p>
-          <a className="under" href="#nutrition">
-            View nutrition facts ↓
-          </a>
-        </div>
-      </section>
       <div className="facts">
         <div className="wrap">
           <div>
@@ -100,58 +81,121 @@ export default function Home() {
           <a href="#nutrition">Nutrition facts ↗</a>
         </div>
       </div>
-      <section id="customers" className="wrap band">
-        <div className="heading">
-          <div>
-            <small>Who it’s for</small>
-            <h2>Life in motion.</h2>
+      <section className="pdp-band" id="product">
+        <div className="wrap band order-panel">
+          <Studio />
+          <div className="order-copy">
+            <small>Nutrition powder · 250 g</small>
+            <h2>INJ Calcium Booster</h2>
+            <p>
+              Mix 25 g of powder with 250 ml of milk. Each pack makes ten
+              servings.
+            </p>
+            <div className="purchase">
+              ₹{product.price} <span>per pack</span>
+            </div>
+            <Buy />
+            <p className="shipping">Delivery across Tiruvannamalai district</p>
+            <a className="under" href="#nutrition">
+              View nutrition facts ↓
+            </a>
           </div>
-          <p>
-            From morning stretches to track practice, everyone starts the day
-            differently.
-          </p>
         </div>
-        <People />
       </section>
       <Preparation />
-      <section id="nutrition" className="wrap band split">
-        <div>
-          <small>Inside the mix</small>
-          <h2>Nutrition facts.</h2>
-          <div className="minerals">
-            {[nutrition[4], nutrition[2], nutrition[5]].map(([name, value]) => (
-              <div key={name}>
-                <b>{value}</b>
-                {name}
-              </div>
+      <section id="nutrition" className="aqua-band">
+        <div className="wrap band split">
+          <div>
+            <small>Inside the mix</small>
+            <h2>Nutrition facts.</h2>
+            <div className="minerals">
+              {[nutrition[4], nutrition[2], nutrition[5]].map(
+                ([name, value]) => (
+                  <div key={name}>
+                    <b>{value}</b>
+                    <span>{name}</span>
+                  </div>
+                ),
+              )}
+            </div>
+            <p>
+              Values from the INJ guide for 25 g of powder mixed with 250 ml of
+              milk.
+            </p>
+            <a className="under" href="/assets/guide.webp">
+              Open nutrition label ↗
+            </a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nutrient</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {nutrition.map(([key, value]) => (
+                <tr key={key}>
+                  <th scope="row">{key}</th>
+                  <td>{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="customers" className="arch-band">
+        <div className="wrap band">
+          <div className="heading">
+            <div>
+              <small>Who it’s for</small>
+              <h2>Life in motion.</h2>
+            </div>
+            <p>
+              From morning stretches to track practice, everyone starts the day
+              differently.
+            </p>
+          </div>
+          <People />
+        </div>
+      </section>
+      <section id="divisions" className="mint-band">
+        <div className="wrap band">
+          <div className="section-head">
+            <small>INJ Exports</small>
+            <h2>Our divisions</h2>
+          </div>
+          <div className="divisions">
+            {divisions.map(([id, name, desc], i) => (
+              <article key={id} id={id}>
+                <div className="division-photo">
+                  <img
+                    loading="lazy"
+                    width="900"
+                    height="720"
+                    src={
+                      "/assets/" +
+                      [5946720, 7679720, 5212345, 3184291][i] +
+                      ".jpg"
+                    }
+                    alt={
+                      [
+                        "Milk being poured into a glass",
+                        "Browsing a collection of garments",
+                        "Teacher leading a classroom lesson",
+                        "Team discussing plans around a table",
+                      ][i]
+                    }
+                  />
+                </div>
+                <h3>INJ {name}</h3>
+                <span className="division-tag">{desc}</span>
+              </article>
             ))}
           </div>
-          <p>
-            Values from the INJ guide for 25 g of powder mixed with 250 ml of
-            milk.
-          </p>
-          <a className="under" href="/assets/guide.webp">
-            Open nutrition label ↗
-          </a>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Nutrient</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {nutrition.map(([key, value]) => (
-              <tr key={key}>
-                <th scope="row">{key}</th>
-                <td>{value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </section>
-      <section className="deep" id="about">
+      <section className="story-band" id="about">
         <div className="wrap band">
           <div className="split">
             <img
@@ -185,48 +229,42 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <blockquote>
-            “Success is not just about building a business. It is about building
-            people who can build businesses and create a better future.”
-          </blockquote>
-          <small>
-            JAISANKAR S – BUILD PEOPLE. BUILD BUSINESS. BUILD FUTURE.
-          </small>
+          <div className="quote-card">
+            <blockquote>
+              “Success is not just about building a business. It is about
+              building people who can build businesses and create a better
+              future.”
+            </blockquote>
+            <small>
+              JAISANKAR S – BUILD PEOPLE. BUILD BUSINESS. BUILD FUTURE.
+            </small>
+          </div>
         </div>
       </section>
-      <section id="divisions" className="wrap band">
-        <small>INJ Exports</small>
-        <h2>Our divisions</h2>
-        <div className="divisions">
-          {divisions.map(([id, name, desc], i) => (
-            <article key={id} id={id}>
-              <div className="division-photo">
-                <img
-                  loading="lazy"
-                  width="900"
-                  height="720"
-                  src={
-                    "/assets/" +
-                    [5946720, 7679720, 5212345, 3184291][i] +
-                    ".jpg"
-                  }
-                  alt={
-                    [
-                      "Milk being poured into a glass",
-                      "Browsing a collection of garments",
-                      "Teacher leading a classroom lesson",
-                      "Team discussing plans around a table",
-                    ][i]
-                  }
-                />
-              </div>
-              <h3>INJ {name}</h3>
-              {desc}
-            </article>
-          ))}
+      <section id="contact" className="contact-band">
+        <div className="wrap band split">
+          <div>
+            <small>Customer care</small>
+            <h2>Delivery across Tiruvannamalai.</h2>
+            <p>
+              We serve every town and village in Tiruvannamalai district, Tamil
+              Nadu.
+            </p>
+            <Coverage />
+            <p className="office-card">
+              <strong>Vellore office</strong>
+              <br />
+              1st Floor, Guna Topview Complex, M.C. Road, Sathiyamangalam
+              Village &amp; Post, Anaicut Block, Vellore, Tamil Nadu 632114.
+            </p>
+          </div>
+          <div className="enquiry-card">
+            <h3>Delivery, partnerships &amp; feedback</h3>
+            <Enquiry />
+          </div>
         </div>
       </section>
-      <section className="tint" id="faq">
+      <section className="deep faq-band" id="faq">
         <div className="wrap band split">
           <div>
             <small>Customer guide</small>
@@ -240,12 +278,16 @@ export default function Home() {
               <a className="under" href="/assets/guide.webp">
                 English ↗
               </a>
-              <a className="under" href="/assets/preparation-nutrition.webp">
+              <a
+                className="under"
+                href="/assets/preparation-nutrition.webp"
+                lang="ta"
+              >
                 தமிழ் ↗
               </a>
             </div>
           </div>
-          <div>
+          <div className="faq-list">
             {[
               [
                 "How much does a pack cost?",
@@ -274,28 +316,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="contact" className="wrap band split">
-        <div>
-          <small>Customer care</small>
-          <h2>Delivery across Tiruvannamalai.</h2>
-          <p>
-            We serve every town and village in Tiruvannamalai district, Tamil
-            Nadu.
-          </p>
-          <Coverage />
-          <p>
-            <strong>Vellore office</strong>
-            <br />
-            1st Floor, Guna Topview Complex, M.C. Road, Sathiyamangalam Village
-            &amp; Post, Anaicut Block, Vellore, Tamil Nadu 632114.
-          </p>
-        </div>
-        <div>
-          <h3>Delivery, partnerships &amp; feedback</h3>
-          <Enquiry />
-        </div>
-      </section>
-      <section id="gallery" className="tint">
+      <section id="gallery" className="gallery-band tint">
         <details className="wrap">
           <summary>Explore the INJ showroom concept</summary>
           <Tour />

@@ -37,10 +37,10 @@ export default function Tour() {
     };
   }, [mode]);
   return (
-    <div className="container mt-12">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+    <div className="tour-panel">
+      <div className="tour-head">
         <h2>INJ showroom concept</h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="tour-tabs">
           {["Concept", "360° tour", "3D model"].map((x) => (
             <button
               key={x}
@@ -58,7 +58,7 @@ export default function Tour() {
           ))}
         </div>
       </div>
-      <div className="relative h-[clamp(340px,50vw,640px)] overflow-hidden rounded-3xl bg-emerald-950">
+      <div className="tour-stage">
         {mode === "Concept" ? (
           <img
             className="h-full w-full object-cover"
@@ -75,7 +75,7 @@ export default function Tour() {
           />
         )}
       </div>
-      <p className="mt-3 text-sm">
+      <p className="tour-caption">
         {failed
           ? "Unable to open this view. Try the concept image."
           : mode === "Concept"

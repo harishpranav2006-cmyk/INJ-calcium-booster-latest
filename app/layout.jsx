@@ -1,11 +1,35 @@
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/plus-jakarta-sans";
+import {
+  Plus_Jakarta_Sans,
+  Baloo_Thambi_2,
+  Noto_Sans_Tamil,
+} from "next/font/google";
 import "./utilities.css";
 import "./theme.css";
 import "./collection.css";
 import "lenis/dist/lenis.css";
 import "pannellum/build/pannellum.css";
 import Store from "./store";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const tamilDisplay = Baloo_Thambi_2({
+  subsets: ["tamil", "latin"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--font-tamil-display",
+});
+
+const tamilBody = Noto_Sans_Tamil({
+  subsets: ["tamil", "latin"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--font-tamil",
+});
+
 export const metadata = {
   icons: { icon: "/assets/logo.webp" },
   title: "INJ Calcium Booster 250 g | Nutrition & Preparation | INJ Exports",
@@ -14,7 +38,10 @@ export const metadata = {
 };
 export default function Layout({ children }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${tamilDisplay.variable} ${tamilBody.variable}`}
+    >
       <body id="home">
         <Store>{children}</Store>
       </body>

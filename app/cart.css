@@ -1,11 +1,12 @@
 .cart-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.42);
+  background: rgba(6, 46, 39, 0.48);
+  backdrop-filter: blur(4px);
   z-index: 1100;
   opacity: 0;
   visibility: hidden;
-  transition: 0.25s;
+  transition: 0.25s ease;
 }
 .cart-backdrop.is-open {
   opacity: 1;
@@ -15,15 +16,17 @@
   position: fixed;
   right: 0;
   top: 0;
-  height: 100vh;
-  width: min(440px, 100%);
-  background: var(--cream);
+  height: 100dvh;
+  width: min(450px, 100%);
+  background: #ffffff;
+  color: var(--pine);
+  border-left: 2.5px solid var(--pine);
   z-index: 1101;
   transform: translateX(105%);
-  transition: 0.3s;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-lg);
+  box-shadow: -18px 0 48px rgba(3, 26, 21, 0.2);
 }
 .cart-drawer.is-open {
   transform: translateX(0);
@@ -32,70 +35,128 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px;
-  border-bottom: 1px solid var(--light-green);
+  padding: 20px 24px;
+  border-bottom: 2px solid var(--pine);
+  background: var(--mint-surface);
 }
-.cart-drawer-title {
+.cart-drawer-header h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--pine);
 }
 .cart-close-btn {
-  border: 0;
-  background: var(--light-green);
-  border-radius: 50%;
+  border: 2px solid var(--pine);
+  background: #ffffff;
+  border-radius: 999px;
   width: 38px;
   height: 38px;
-  font-size: 1.5rem;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
   cursor: pointer;
-  color: var(--dark-green);
+  color: var(--pine);
+  display: grid;
+  place-items: center;
+}
+.cart-close-btn:hover {
+  background: var(--pine);
+  color: #ffffff;
 }
 .cart-drawer-body {
-  padding: 20px;
-  overflow: auto;
+  padding: 22px 24px 28px;
+  overflow-y: auto;
   flex: 1;
 }
 .cart-item-row {
   display: flex;
-  gap: 14px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--light-green);
+  gap: 16px;
+  padding: 4px 0 20px;
+  border-bottom: 2px solid var(--pine);
+  align-items: flex-start;
 }
 .cart-item-row img {
-  width: 82px;
-  height: 90px;
+  width: 86px;
+  height: 94px;
   object-fit: contain;
-  background: var(--light-green-soft);
-  border-radius: 10px;
+  background: var(--mint-wash);
+  border: 1.5px solid var(--sage);
+  border-radius: 16px;
+  padding: 6px;
+  flex-shrink: 0;
 }
-.cart-item-info p {
-  margin: 4px 0;
-  color: var(--text-muted);
+.cart-item-row strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--pine);
+  display: block;
+}
+.cart-item-row p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--forest);
+  font-weight: 600;
 }
 .cart-qty {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  font-weight: 800;
+  color: var(--pine);
 }
 .cart-qty button {
-  border: 1px solid var(--light-green-border);
-  background: var(--cream);
-  border-radius: 8px;
-  padding: 4px 10px;
+  border: 1.8px solid var(--pine);
+  background: #ffffff;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+  font-weight: 800;
   cursor: pointer;
-  color: var(--dark-green);
+  color: var(--pine);
+  display: inline-grid;
+  place-items: center;
+}
+.cart-qty button:hover {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #ffffff;
 }
 .cart-qty .cart-remove {
+  width: auto;
+  height: auto;
   border: 0;
+  background: transparent;
+  color: var(--emerald);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 6px;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.cart-drawer-footer {
-  padding: 20px;
-  border-top: 1px solid var(--light-green);
+.cart-qty .cart-remove:hover {
+  background: transparent;
+  color: var(--pine);
 }
 .cart-total-line {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 16px;
-  font-size: 1.1rem;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--mint-surface);
+  border: 1.8px solid var(--sage);
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pine);
+}
+.cart-total-line strong {
+  font-size: 20px;
+  color: var(--emerald);
+  letter-spacing: -0.02em;
 }
