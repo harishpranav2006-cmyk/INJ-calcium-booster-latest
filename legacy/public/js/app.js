@@ -28,8 +28,8 @@ window.INJ_CONFIG = {
   contact: {
     phoneDisplay: "+91 XXXXX XXXXX",
     phoneHref: "#contact-phone-pending",
-    emailDisplay: "To be updated",
-    emailAddress: "",
+    emailDisplay: "academykingspark@gmail.com",
+    emailAddress: "academykingspark@gmail.com",
     whatsappDisplay: "+91 XXXXX XXXXX",
     whatsappNumber: "",
     addressShort: "1st Floor, Guna Topview Complex, M.C. Road, Sathiyamangalam Village & Post, Anaicut Block, Vellore, Tamil Nadu – 632114.",
