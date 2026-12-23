@@ -1,3 +1,5 @@
+import Analytics from "./campaign/Analytics";
+import "./campaign/consent.css";
 import {
   Plus_Jakarta_Sans,
   Baloo_Thambi_2,
@@ -40,10 +42,12 @@ export default function Layout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${jakarta.variable} ${tamilDisplay.variable} ${tamilBody.variable}`}
     >
-      <body id="home">
+      <body id="home" suppressHydrationWarning>
         <Store>{children}</Store>
+        <Analytics />
       </body>
     </html>
   );

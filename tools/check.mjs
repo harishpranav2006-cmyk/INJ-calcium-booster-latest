@@ -36,45 +36,43 @@ try {
     if (r.status() >= 400) console.log(r.status(), r.url());
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  assert.equal(await page.locator(".play,video[controls]").count(), 0);
-  const hero = page.locator(".hero video");
-  await page.waitForFunction(
-    () => document.querySelector(".hero video").currentTime > 1.8,
-  );
-  await hero.evaluate((v) => v.pause());
-  assert.ok(
-    await hero.evaluate(
-      (v) =>
-        v.paused &&
-        v.loop &&
-        v.muted &&
-        v.duration > 10 &&
-        v.currentSrc.endsWith("breakfast.mp4"),
-    ),
-  );
-  for (const width of [1440, 390]) {
+
+  await page.locator(".skip-intro").waitFor();
+  await page.locator(".skip-intro").click();
+  await page.locator(".skip-intro").waitFor({ state: "hidden" });
+  await page.reload();
+  await page.locator(".story.pinned").waitFor();
+  assert.equal(await page.locator(".skip-intro").isVisible(), false);
+  await page.locator(".fluid canvas").waitFor();
+
+  await page.locator(".jar > img").evaluate((img) => img.decode());
+  assert.equal(await page.locator(".bag,.purchase,.cover video").count(), 0);
+  for (const width of [1440, 1920, 1024, 768, 430, 360, 320, 390]) {
     await page.setViewportSize({ width, height: 820 });
-    for (const [i, time] of [2, 6, 10].entries()) {
-      await hero.evaluate(
-        (v, t) =>
-          new Promise((resolve) => {
-            v.addEventListener("seeked", () => resolve(), { once: true });
-            v.currentTime = t;
-          }),
-        time,
-      );
-      await page
-        .locator(".hero")
-        .screenshot({ path: ".tools/hero" + width + "-" + i + ".png" });
+    await page.waitForTimeout(1500);
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
+    );
+    await page.screenshot({ path: ".tools/home" + width + ".png" });
+    if (width === 390) {
+      await page.getByRole("button", { name: /Menu/ }).click();
+      await page.getByText("Why INJ", { exact: true }).click();
+      await page.waitForURL("**/#why");
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
   }
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1280, height: 720 });
-  await hero.evaluate((v) => v.play());
-  await page.waitForFunction(
-    () => !document.querySelector(".hero video").paused,
-  );
-  await page.screenshot({ path: ".tools/desktop.png" });
-  assert.equal((await page.locator(".view-list").innerText()).trim(), "");
+  await page.locator(".story.pinned").waitFor({ state: "detached" });
+  assert.equal(await page.locator(".steps article:visible").count(), 3);
+  await page.getByRole("button", { name: "Next slide" }).click();
+  await page
+    .locator('figure[aria-hidden="false"]')
+    .getByText("Front label")
+    .waitFor();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/divisions");
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 820 });
     await page.locator("#divisions").scrollIntoViewIfNeeded();
@@ -88,11 +86,12 @@ try {
       .screenshot({ path: ".tools/divisions" + width + ".png" });
   }
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.getByText("Delivery across Tiruvannamalai.").waitFor();
+  await page.goto("/product");
+  assert.equal((await page.locator(".view-list").innerText()).trim(), "");
   await page.locator("#product").screenshot({ path: ".tools/order.png" });
   assert.equal(
     await page
-      .locator(".order-copy h2")
+      .locator(".order-copy h1")
       .evaluate((el) => getComputedStyle(el).opacity),
     "1",
   );
@@ -108,20 +107,25 @@ try {
   await page.waitForFunction(() => document.activeElement.tagName === "CANVAS");
   await page.keyboard.press("ArrowRight");
   await page.getByText("Close 3D").click();
+  await page.goto("/contact");
   await page.getByRole("button", { name: "Polur", exact: true }).click();
   await page.getByText(/Delivery available in Polur/).waitFor();
   await page.locator(".coverage").screenshot({ path: ".tools/coverage.png" });
+  await page.goto("/product");
   const recipe = page.locator("#preparation .chapters");
   await recipe.scrollIntoViewIfNeeded();
   const steps = recipe.locator("button");
   await steps.first().click();
   for (let i = 0; i < 4; i++) {
-    await steps.nth(i).locator(".recipe-progress").waitFor({ state: "visible" });
+    await steps
+      .nth(i)
+      .locator(".recipe-progress")
+      .waitFor({ state: "visible" });
   }
   await page.getByRole("button", { name: "Stir well" }).click();
   assert.equal(await steps.nth(2).getAttribute("aria-pressed"), "true");
   await page.locator("#preparation").screenshot({ path: ".tools/recipe.png" });
-  await page.getByText("Explore the INJ showroom concept").click();
+
   await page.getByText("Add to Cart", { exact: true }).click();
   await page.getByLabel("Increase quantity").click();
   await page.getByText("Continue to checkout").click();
@@ -144,6 +148,7 @@ try {
   );
   await page.keyboard.press("Escape");
   console.log("Checkout OK");
+  await page.goto("/gallery");
   for (const mode of ["360° tour", "3D model"]) {
     await page.getByText(mode, { exact: true }).click();
     await page.locator("#gallery canvas").first().waitFor();
@@ -174,6 +179,10 @@ try {
     );
   }
   for (const path of [
+    "/about",
+    "/customers",
+    "/nutrition",
+    "/faq",
     "/customer-login",
     "/admin-login",
     "/api/config",

@@ -1,5 +1,5 @@
 import * as T from "three";
-export async function pack(canvas, source) {
+export async function pack(canvas, source, studio = false) {
   const logo = new Image();
   logo.src = source;
   await logo.decode();
@@ -87,11 +87,14 @@ export async function pack(canvas, source) {
   const label = new T.CanvasTexture(paint);
   label.colorSpace = T.SRGBColorSpace;
   label.anisotropy = 8;
-  const pine = new T.MeshStandardMaterial({ color: 0x074839, roughness: 0.32 });
+  const pine = new T.MeshStandardMaterial({
+    color: 0x074839,
+    roughness: studio ? 0.41 : 0.32,
+  });
   const trim = new T.MeshStandardMaterial({
     color: 0xbce1d7,
-    metalness: 0.48,
-    roughness: 0.23,
+    metalness: studio ? 0.08 : 0.48,
+    roughness: studio ? 0.38 : 0.23,
   });
   function mesh(g, m, y = 0, parent = jar) {
     const o = new T.Mesh(g, m);
@@ -110,7 +113,9 @@ export async function pack(canvas, source) {
     [1.18, 1.2],
     [1.06, 1.27],
     [1.06, 1.48],
-    [0, 1.48],
+    [0.98, 1.48],
+    [0.98, 1.34],
+    [0, 1.34],
   ];
   mesh(
     new T.LatheGeometry(
@@ -124,21 +129,35 @@ export async function pack(canvas, source) {
     new T.MeshStandardMaterial({ map: label, roughness: 0.6 }),
     -0.21,
   ).rotation.y = Math.PI;
+  const lid = new T.Group();
+  jar.add(lid);
+  mesh(
+    new T.CylinderGeometry(0.98, 0.98, 0.02, 96),
+    new T.MeshStandardMaterial({ color: 0xffefd2, roughness: 1 }),
+    1.35,
+  );
   for (const [r, y, h, m] of [
     [1.18, 1.53, 0.42, pine],
     [1.19, 1.31, 0.065, trim],
     [1.17, 1.75, 0.04, trim],
     [1.23, -1.56, 0.04, trim],
   ])
-    mesh(new T.CylinderGeometry(r, r, h, 128), m, y);
+    mesh(new T.CylinderGeometry(r, r, h, 128), m, y, y > 0 ? lid : jar);
   for (let i = 0; i < 128; i++) {
     const a = (i * Math.PI) / 64;
-    const rib = mesh(new T.BoxGeometry(0.019, 0.33, 0.022), pine, 1.54);
+    const rib = mesh(new T.BoxGeometry(0.019, 0.33, 0.022), pine, 1.54, lid);
     rib.position.x = Math.sin(a) * 1.18;
     rib.position.z = Math.cos(a) * 1.18;
     rib.rotation.y = a;
   }
-  scene.add(new T.HemisphereLight(0xffffff, 0xb8cec6, 1.55));
+  scene.add(
+    new T.HemisphereLight(
+      studio ? 0xfafaf5 : 0xffffff,
+      studio ? 0xa7c4a0 : 0xb8cec6,
+      1.55,
+    ),
+  );
+  let rim;
   for (const [x, y, z, p] of [
     [-4, 6, 5, 2.55],
     [3, 2, -3, 4],
@@ -146,19 +165,40 @@ export async function pack(canvas, source) {
   ]) {
     const l = new T.DirectionalLight(0xffffff, p);
     l.position.set(x, y, z);
+    if (studio && z > 0) {
+      l.color.set(x < 0 ? 0xfff4d8 : 0x82c4af);
+      l.intensity *= x < 0 ? 1.12 : 1.35;
+    }
+    if (z < 0) rim = l;
     scene.add(l);
   }
-  function draw(t, angle = 0, tilt = 0) {
+  function draw(
+    t,
+    angle = 0,
+    tilt = 0,
+    distance = 8.25,
+    rimColor = studio ? "#d6bc83" : "#ffffff",
+    lightX = 3,
+  ) {
+    rim.color.set(rimColor);
+    rim.position.x = lightX;
+    camera.position.z = distance;
+    camera.lookAt(0, 0, 0);
     jar.rotation.set(
       tilt + 0.09 * Math.sin(t),
       angle + 0.42 * Math.sin(t),
       -0.14 + 0.12 * Math.cos(t),
     );
-    jar.position.y = 0.13 * Math.sin(t);
+    jar.position.y = 0.13 * Math.sin(t) - lid.position.y * 0.45;
     renderer.render(scene, camera);
   }
   return {
     draw,
+    setOpening(progress) {
+      lid.position.y = 0.88 * progress;
+      lid.rotation.y = -2.4 * progress;
+      camera.position.y = 1.25 + progress;
+    },
     dispose() {
       scene.traverse((o) => {
         o.geometry?.dispose();

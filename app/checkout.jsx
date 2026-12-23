@@ -1,8 +1,8 @@
 "use client";
 import { useState, useRef } from "react";
 import config from "../public/data/site-config.json";
-export default function Checkout({ qty, change, close }) {
-  const [step, set] = useState("cart"),
+export default function Checkout({ qty, change, close, direct = false }) {
+  const [step, set] = useState(direct ? "address" : "cart"),
     [details, save] = useState({}),
     [error, warn] = useState(""),
     [receipt, confirm] = useState(null),
@@ -58,7 +58,7 @@ export default function Checkout({ qty, change, close }) {
     return (
       <div className="checkout">
         <p>Your cart is empty.</p>
-        <a href="/#product" className="btn btn-primary" onClick={close}>
+        <a href="/product" className="btn btn-primary" onClick={close}>
           View product
         </a>
       </div>
@@ -98,7 +98,13 @@ export default function Checkout({ qty, change, close }) {
         Subtotal <strong>₹{total}</strong>
       </div>
       {step === "cart" ? (
-        <button className="btn btn-primary" onClick={() => set("address")}>
+        <button
+          className="btn btn-primary"
+          onClick={() => {
+            set("address");
+            document.dispatchEvent(new Event("inj:checkout"));
+          }}
+        >
           Continue to checkout
         </button>
       ) : step === "address" ? (
@@ -143,8 +149,8 @@ export default function Checkout({ qty, change, close }) {
             </label>
           ))}
           <button className="btn btn-primary">Review order</button>
-          <button type="button" onClick={() => set("cart")}>
-            Edit cart
+          <button type="button" onClick={direct ? close : () => set("cart")}>
+            {direct ? "Back to product" : "Edit cart"}
           </button>
         </form>
       ) : (

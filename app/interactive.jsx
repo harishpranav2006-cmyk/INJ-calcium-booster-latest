@@ -46,7 +46,10 @@ export function Enquiry() {
       });
       const data = await res.json();
       update(data.message);
-      if (res.ok) form.reset();
+      if (res.ok) {
+        form.reset();
+        document.dispatchEvent(new Event("inj:lead"));
+      }
     } catch {
       update("Unable to save. Please try again.");
     }

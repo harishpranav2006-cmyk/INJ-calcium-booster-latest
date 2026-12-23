@@ -7,3 +7,7 @@ node_modules/
 .tools/
 *.log
 *.blend1
+
+next-env.d.ts
+*.tsbuildinfo
+.env*.local

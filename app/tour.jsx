@@ -39,7 +39,7 @@ export default function Tour() {
   return (
     <div className="tour-panel">
       <div className="tour-head">
-        <h2>INJ showroom concept</h2>
+        <h1 className="page-title">INJ showroom concept</h1>
         <div className="tour-tabs">
           {["Concept", "360° tour", "3D model"].map((x) => (
             <button

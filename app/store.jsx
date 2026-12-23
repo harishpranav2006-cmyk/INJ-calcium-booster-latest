@@ -1,21 +1,18 @@
 "use client";
 import { createContext, useContext, useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Checkout from "./checkout";
 import { Header, Footer } from "./frame";
 import config from "../public/data/site-config.json";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
 const { product } = config;
 const Add = createContext(null);
 const key = "inj-calcium-booster-cart";
 const itemsFor = (qty) => (qty ? [{ id: product.id, qty }] : []);
-export function Buy() {
-  const add = useContext(Add),
+export function Buy({ featured = false }) {
+  const { add, buy, qty, viewCart } = useContext(Add),
     [count, set] = useState(1);
   return (
-    <div className="buy-row">
+    <div className={featured ? "shop-actions" : "buy-row"}>
       <div className="counter">
         <button
           disabled={count === 1}
@@ -29,8 +26,13 @@ export function Buy() {
           +
         </button>
       </div>
+      {featured && (
+        <button className="buy-direct" onClick={() => buy(count)}>
+          Buy Now
+        </button>
+      )}
       <button
-        className="btn btn-primary"
+        className={featured ? "add-pack" : "btn btn-primary"}
         onClick={() => {
           add(count);
           set(1);
@@ -38,49 +40,23 @@ export function Buy() {
       >
         Add to Cart
       </button>
-      {count > 1 && <strong>₹{count * product.price} total</strong>}
+      {featured && (
+        <div className="purchase-summary">
+          <span aria-live="polite">
+            {count} {count === 1 ? "pack" : "packs"} &middot; Total &#8377;
+            {(count * product.price).toLocaleString("en-IN")}
+          </span>
+          {qty > 0 && <button onClick={viewCart}>View cart ({qty})</button>}
+        </div>
+      )}
+      {!featured && count > 1 && (
+        <strong>₹{count * product.price} total</strong>
+      )}
     </div>
   );
 }
-export function Motion() {
-  useEffect(() => {
-    const video = document.querySelector("video");
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video?.pause();
-      return;
-    }
-    gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ autoRaf: true, anchors: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    const ctx = gsap.context(() => {
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .from(video, { scale: 1.06, duration: 1.6 })
-        .from(
-          ".intro small, .intro h1 span, .intro p, .intro .actions",
-          { y: 12, opacity: 0, stagger: 0.13, duration: 0.85 },
-          0,
-        );
-      document
-        .querySelectorAll(".band:not(.order-panel) h2,.divisions article,blockquote")
-        .forEach((el) => {
-          gsap.from(el, {
-            y: 10,
-            opacity: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 96%", once: true },
-          });
-        });
-    });
-    return () => {
-      ctx.revert();
-      lenis.destroy();
-    };
-  }, []);
-  return null;
-}
 export default function Store({ children }) {
+  const campaign = usePathname() === "/";
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     function lift(event) {
@@ -98,20 +74,30 @@ export default function Store({ children }) {
     return () => document.removeEventListener("pointerdown", lift);
   }, []);
   const [qty, setQty] = useState(0),
-    [open, setOpen] = useState(false);
+    [open, setOpen] = useState(false),
+    [direct, setDirect] = useState(null);
+  function closeDrawer() {
+    setOpen(false);
+    setDirect(null);
+  }
   useEffect(() => {
-    try {
-      const n = JSON.parse(localStorage.getItem(key) || "[]").find(
-        (x) => x.id === product.id,
-      )?.qty;
-      if (Number.isSafeInteger(n) && n > 0) setQty(n);
-    } catch {}
-    setOpen(new URLSearchParams(location.search).has("cart"));
+    const restore = requestAnimationFrame(() => {
+      try {
+        const n = JSON.parse(localStorage.getItem(key) || "[]").find(
+          (x) => x.id === product.id,
+        )?.qty;
+        if (Number.isSafeInteger(n) && n > 0) setQty(n);
+      } catch {}
+      setOpen(new URLSearchParams(location.search).has("cart"));
+    });
     const close = (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closeDrawer();
     };
     window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
+    return () => {
+      cancelAnimationFrame(restore);
+      window.removeEventListener("keydown", close);
+    };
   }, []);
   function change(n) {
     setQty(n);
@@ -122,41 +108,50 @@ export default function Store({ children }) {
   }
   return (
     <Add.Provider
-      value={(count) => {
-        change(qty + count);
-        setOpen(true);
+      value={{
+        qty,
+        viewCart: () => setOpen(true),
+        add(count) {
+          change(qty + count);
+          setOpen(true);
+          document.dispatchEvent(new Event("inj:add"));
+        },
+        buy(count) {
+          setDirect(count);
+          setOpen(true);
+          document.dispatchEvent(new Event("inj:checkout"));
+        },
       }}
     >
-      <Header qty={qty} setOpen={setOpen} />
+      {!campaign && <Header qty={qty} setOpen={setOpen} />}
       {children}
-      <Footer />
+      {!campaign && <Footer />}
       {open && (
         <>
-          <div
-            className="cart-backdrop is-open"
-            onClick={() => setOpen(false)}
-          />
+          <div className="cart-backdrop is-open" onClick={closeDrawer} />
           <aside
             className="cart-drawer is-open"
-            aria-label="Shopping cart"
+            aria-label={direct === null ? "Shopping cart" : "Checkout"}
             data-lenis-prevent=""
           >
             <div className="cart-drawer-header">
-              <h2>Your Cart</h2>
+              <h2>{direct === null ? "Your Cart" : "Checkout"}</h2>
               <button
                 autoFocus
+
                 className="cart-close-btn"
                 aria-label="Close cart"
-                onClick={() => setOpen(false)}
+                onClick={closeDrawer}
               >
                 ×
               </button>
             </div>
             <div className="cart-drawer-body">
               <Checkout
-                qty={qty}
-                change={change}
-                close={() => setOpen(false)}
+                direct={direct !== null}
+                qty={direct ?? qty}
+                change={direct === null ? change : setDirect}
+                close={closeDrawer}
               />
             </div>
           </aside>

@@ -53,3 +53,5 @@ https://www.pexels.com/photo/3764011/
 The coverage graphic is a schematic of Tiruvannamalai district, not a surveyed boundary. The office is in Vellore.
 
 Run npm.cmd run recipe to rebuild the 16-second preparation film and poster using Chrome, FFmpeg and public/assets/product.png.
+https://www.pexels.com/photo/stylish-mature-woman-with-gray-hair-outdoors-29646627/
+https://www.pexels.com/photo/elderly-couple-jogging-together-8795582/

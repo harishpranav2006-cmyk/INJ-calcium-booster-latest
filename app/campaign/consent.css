@@ -1,0 +1,22 @@
+﻿.consent,
+.consent-reset {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  background: #020617;
+  color: white;
+  padding: 12px 16px;
+  font-size: 14px;
+  z-index: 50;
+  border: 1px solid #778299;
+}
+.consent button {
+  padding: 10px 16px;
+  color: #22d3ee;
+  font-weight: 700;
+}
+.consent-reset {
+  font-size: 12px;
+  padding: 5px 10px;
+}

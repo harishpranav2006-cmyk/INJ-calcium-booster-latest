@@ -162,6 +162,7 @@ nav,
   padding: 6px 2px;
   position: relative;
 }
+.mast nav a[aria-current="page"],
 .mast nav a:hover {
   color: var(--emerald);
   text-decoration: underline;
@@ -267,7 +268,7 @@ h1 {
   margin: 18px 0;
   line-height: 1.02;
 }
-h2 {
+h2, .page-title {
   font-size: clamp(32px, 3.8vw, 56px);
   margin: 14px 0 18px;
 }
@@ -465,7 +466,7 @@ tbody tr:nth-child(even) td {
   color: var(--acid);
   border-color: var(--acid);
 }
-.faq-band h2 {
+.faq-band .page-title {
   color: transparent;
   -webkit-text-stroke: 1.8px var(--acid);
   text-transform: uppercase;
@@ -586,27 +587,6 @@ form output {
   padding-block: 36px;
   border-top: 1.5px solid var(--sage);
 }
-.gallery-band > details {
-  border: 0;
-  padding: 0;
-}
-.gallery-band > details > summary {
-  background: var(--white);
-  border: 2.5px solid var(--pine);
-  border-radius: 999px;
-  padding: 16px 28px;
-  color: var(--pine);
-  box-shadow: 0 5px 0 var(--emerald);
-  font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.gallery-band > details > summary::after {
-  color: var(--emerald);
-}
-.gallery-band > details > summary:hover {
-  background: var(--butter);
-}
 .tour-panel {
   margin-top: 26px;
   background: var(--white);
@@ -623,7 +603,7 @@ form output {
   gap: 16px;
   margin-bottom: 20px;
 }
-.tour-head h2 {
+.tour-head .page-title {
   font-size: clamp(24px, 2.5vw, 34px);
   margin: 0;
 }
@@ -881,7 +861,7 @@ footer .row > a:not(.mark):hover {
       5px 6px 0 var(--mint-wash),
       5px 6px 0 2px var(--emerald);
   }
-  .faq-band h2 {
+  .faq-band .page-title {
     color: var(--acid);
     -webkit-text-stroke: 0;
   }
@@ -897,10 +877,7 @@ footer .row > a:not(.mark):hover {
   .tour-panel {
     box-shadow: 4px 5px 0 var(--emerald);
   }
-  .gallery-band > details > summary {
-    padding: 14px 20px;
-    font-size: 13.5px;
-  }
+
   footer .row {
     justify-content: flex-start;
   }

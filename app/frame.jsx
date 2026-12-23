@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 const links = [
   ["product", "Product"],
@@ -7,33 +9,39 @@ const links = [
   ["about", "Our story"],
   ["contact", "Contact"],
 ];
-function Logo() {
+function Logo({ onClick }) {
   return (
-    <a className="mark" href="/#home">
+    <Link className="mark" onClick={onClick} href="/">
       <img
         src="/assets/logo.webp"
         width="102"
         height="68"
         alt="INJ Exports home"
       />
-    </a>
+    </Link>
   );
 }
 export function Header({ qty, setOpen }) {
   const [menu, toggle] = useState(false);
+  const path = usePathname();
   const nav = links.map(([id, title]) => (
-    <a key={id} href={"/#" + id} onClick={() => toggle(false)}>
+    <Link
+      key={id}
+      href={"/" + id}
+      aria-current={path === "/" + id ? "page" : undefined}
+      onClick={() => toggle(false)}
+    >
       {title}
-    </a>
+    </Link>
   ));
   return (
     <>
-      <a className="delivery-note" href="/#contact">
+      <Link className="delivery-note" onClick={() => toggle(false)} href="/contact">
         Delivery across Tiruvannamalai district <span>View coverage ↗</span>
-      </a>
+      </Link>
       <header className="mast">
         <div className="wrap row">
-          <Logo />
+          <Logo onClick={() => toggle(false)} />
           <nav>{nav}</nav>
           <div className="actions">
             <button
@@ -77,10 +85,11 @@ export function Footer() {
       <div className="wrap row">
         <Logo />
         <small>© {new Date().getFullYear()} INJ EXPORTS</small>
-        <a href="/#faq">FAQ</a>
-        <a href="/#gallery">Gallery</a>
-        <a href="/customer-login">Customer Login</a>
-        <a href="/admin-login">Admin Login</a>
+        <Link href="/nutrition">Nutrition</Link>
+        <Link href="/faq">FAQ</Link>
+        <Link href="/gallery">Gallery</Link>
+        <Link href="/customer-login">Customer Login</Link>
+        <Link href="/admin-login">Admin Login</Link>
       </div>
     </footer>
   );

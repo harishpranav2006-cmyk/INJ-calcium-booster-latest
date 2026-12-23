@@ -5,15 +5,11 @@ export default {
       "index.html": "",
       "customer-login.html": "customer-login",
       "admin-login.html": "admin-login",
-      "our-divisions": "#divisions",
-      divisions: "#divisions",
-      about: "#about",
-      gallery: "#gallery",
-      contact: "#contact",
+      "our-divisions": "divisions",
       cart: "?cart=open",
     };
     for (const d of ["calcium-booster", "apparels", "education", "leadership"])
-      targets["divisions/" + d] = "#" + d;
+      targets["divisions/" + d] = "divisions#" + d;
     return Object.entries(targets).map(([source, target]) => ({
       source: "/" + source,
       destination: "/" + target,
