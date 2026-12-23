@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Buy } from "../store";
-import config from "../../public/data/site-config.json";
 
 const scenes = [
   ["Front", "product", "INJ Calcium Booster 250 g front label"],
@@ -63,6 +62,7 @@ export default function ProductFeature() {
               <Image
                 fill
                 sizes="(max-width:800px) 640px, max(640px, 62vw)"
+                unoptimized
                 src={`/assets/${photo}.png`}
                 alt={description}
                 draggable={false}
@@ -95,6 +95,7 @@ export default function ProductFeature() {
               <Image
                 width={80}
                 height={80}
+                unoptimized
                 src={`/assets/${photo}.png`}
                 alt=""
               />
@@ -110,10 +111,7 @@ export default function ProductFeature() {
           <br />
           Booster
         </h2>
-        <div className="life-price">
-          <strong>₹{config.product.price}</strong> per pack &nbsp; · &nbsp; 10
-          servings
-        </div>
+        <strong>10 servings per pack</strong>
         <p>Stir 25 g of powder into 250 ml of milk for one serving.</p>
         <Buy featured />
         <Link className="text-link" href="/nutrition">

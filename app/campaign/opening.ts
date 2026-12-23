@@ -20,6 +20,7 @@ export function opening(el: HTMLElement, light: Light) {
     window.removeEventListener("keydown", key);
   };
   const tl = gsap.timeline({
+    paused: true,
     onComplete() {
       clean();
       try {
@@ -33,10 +34,14 @@ export function opening(el: HTMLElement, light: Light) {
   const key = (e: KeyboardEvent) => {
     if (e.key === "Escape" || e.key === "Tab") jump();
   };
-  skip.hidden = false;
-  skip.addEventListener("click", jump);
-  window.addEventListener("scroll", jump, { once: true });
-  window.addEventListener("keydown", key);
+  function start() {
+    pack.classList.remove("rotating");
+    skip.hidden = false;
+    skip.addEventListener("click", jump);
+    window.addEventListener("scroll", jump, { once: true });
+    window.addEventListener("keydown", key);
+    tl.restart();
+  }
   // The lid is masked from the same front view. No unverified threads or interior.
   tl.addLabel("emerge", 0)
     .fromTo(powder.play, { time: 0 }, { time: 4, ease: "none", duration: 4 }, 0)
@@ -75,7 +80,7 @@ export function opening(el: HTMLElement, light: Light) {
       },
       "jar",
     )
-    .addLabel("lift", 1.96)
+    .addLabel("lift", 1.82)
     .call(
       () => {
         pack.classList.add("separated");
@@ -85,15 +90,27 @@ export function opening(el: HTMLElement, light: Light) {
     )
     .to(
       ".jar-lid",
-      { yPercent: -13, rotation: -4, duration: 0.36, ease: "power2.out" },
+      {
+        xPercent: () => (pack.clientWidth > innerWidth ? -15 : -32),
+        yPercent: () => (pack.clientWidth > innerWidth ? -26 : -15),
+        rotation: -10,
+        duration: 0.36,
+        ease: "power2.out",
+      },
       "lift",
     )
     .addLabel("pour", 2.25)
     .to(light, { intensity: 1.16, duration: 0.4 }, "pour")
-    .addLabel("close", 2.7)
+    .addLabel("close", 2.85)
     .to(
       ".jar-lid",
-      { yPercent: 0, rotation: 0, duration: 0.42, ease: "power2.inOut" },
+      {
+        xPercent: 0,
+        yPercent: 0,
+        rotation: 0,
+        duration: 0.27,
+        ease: "power2.inOut",
+      },
       "close",
     )
     .call(
@@ -147,10 +164,12 @@ export function opening(el: HTMLElement, light: Light) {
     .set(".shard", { visibility: "hidden" }, 4.21)
     .set(".hero-word i", { visibility: "visible" }, 4.21)
     .from(
-      ".campaign-nav,.cover-art .eyebrow,.baseline > *",
+      ".campaign-nav,.baseline > *",
       { autoAlpha: 0, y: 12, duration: 0.43, stagger: 0.065 },
       3.28,
     );
+  tl.timeScale(0.8);
+  start();
   return () => {
     clean();
     powder.dispose();

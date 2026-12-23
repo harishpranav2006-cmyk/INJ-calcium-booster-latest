@@ -11,15 +11,6 @@ const schema = {
   sku: product.id,
   brand: { "@type": "Brand", name: "INJ Exports" },
   description: "250 g calcium powder for mixing with milk.",
-  offers: {
-    "@type": "Offer",
-    price: product.price,
-    priceCurrency: "INR",
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Tiruvannamalai district, Tamil Nadu",
-    },
-  },
 };
 export const metadata = {
   title: "INJ Calcium Booster & Preparation | INJ Exports",
@@ -41,9 +32,6 @@ export default function Page() {
               Mix 25 g of powder with 250 ml of milk. Each pack makes ten
               servings.
             </p>
-            <div className="purchase">
-              ₹{product.price} <span>per pack</span>
-            </div>
             <Buy />
             <p className="shipping">Delivery across Tiruvannamalai district</p>
             <Link className="under" href="/nutrition">

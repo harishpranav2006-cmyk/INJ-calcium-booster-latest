@@ -61,7 +61,7 @@ export function Studio() {
       }
     };
     import("./pack")
-      .then((m) => (dead ? null : m.pack(el, "/assets/logo.webp")))
+      .then((m) => (dead ? null : m.pack(el, "/assets/inj-jar.jpg")))
       .then((s) => {
         if (dead) return s?.dispose();
         studio = s;
@@ -157,21 +157,21 @@ export function Coverage() {
             height="6"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="3" cy="3" r="1.35" fill="#80c7af" />
+            <circle cx="3" cy="3" r="1.35" fill="var(--sage)" />
           </pattern>
           <path
             id="region"
             d="M15 177L37 145 58 142 70 98 102 90 123 51 163 65 211 29 242 42 279 16 342 24 368 59 348 86 375 130 349 163 296 147 272 187 235 177 199 224 152 261 98 229 65 238 39 206Z"
           />
         </defs>
-        <use href="#region" fill="#e0f5ec" stroke="#99d7be" strokeWidth="1.2" />
+        <use href="#region" fill="var(--mint-wash)" stroke="var(--sage)" strokeWidth="1.2" />
         <use href="#region" fill="url(#district-dots)" />
         {towns.slice(1).map(([name, x, y], i) => (
           <path
             key={name}
             d={"M155 212 Q " + (x - 30) + " " + (y - 12) + " " + x + " " + y}
             className={!selected || selected === i + 1 ? "route" : ""}
-            stroke={!selected || selected === i + 1 ? "#07785c" : "#87cbb9"}
+            stroke={!selected || selected === i + 1 ? "var(--emerald)" : "var(--sage)"}
             strokeWidth="1.6"
             fill="none"
           />
@@ -180,13 +180,13 @@ export function Coverage() {
           <g key={name} onClick={() => choose(i)} style={{ cursor: "pointer" }}>
             <circle cx={x} cy={y} r="18" fill="transparent" />
             {selected === i && (
-              <circle cx={x} cy={y} className="pulse" r="10" fill="#33c398" />
+              <circle cx={x} cy={y} className="pulse" r="10" fill="var(--brand-lime)" />
             )}
             <circle
               cx={x}
               cy={y}
               r={selected === i ? 7 : 5}
-              fill="#00664d"
+              fill="var(--brand-navy)"
               stroke="white"
               strokeWidth="2"
             />
@@ -196,7 +196,7 @@ export function Coverage() {
               rx="6"
               width={name.length * 6.9 + 12}
               height="19"
-              fill={selected === i ? "#075946" : "white"}
+              fill={selected === i ? "var(--leaf)" : "white"}
             />
             <text
               x={x}
@@ -204,7 +204,7 @@ export function Coverage() {
               fontSize="11.5"
               fontWeight="800"
               textAnchor="middle"
-              fill={selected === i ? "white" : "#083f32"}
+              fill={selected === i ? "white" : "var(--pine)"}
             >
               {name}
             </text>

@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Website structure
+
+Keep INJ Exports a multi-page website. Home is the animated landing page with product highlights. Use dedicated routes for Product, Why INJ, Gallery, Nutrition, About, Divisions, FAQ and Contact. Keep main navigation in app/navigation.ts and link to those pages. Keep full page content and forms on their respective routes.

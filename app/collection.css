@@ -1,5 +1,5 @@
 :root {
-  --line: #8fd4bc;
+  --line: var(--sage);
 }
 
 /* 1. Hero Section — Full-Bleed Video Showcase (Ref 213510) */
@@ -169,7 +169,7 @@
 
 /* 3. Product PDP / Order Panel — Circular Thumbnails & Pill Buy Bar (Ref 213945, 214023) */
 .pdp-band {
-  background: linear-gradient(180deg, var(--butter) 0%, #f1fbf6 100%);
+  background: linear-gradient(180deg, var(--butter) 0%, #f5f9ee 100%);
   border-bottom: 1.5px solid var(--sage);
 }
 .order-panel {
@@ -200,8 +200,8 @@
   background: radial-gradient(
     circle at 50% 42%,
     #ffffff 0%,
-    #e2faef 62%,
-    #bcefd9 100%
+    #eff6df 62%,
+    #d9ebb8 100%
   );
 }
 .pack-gallery .studio img,
@@ -221,9 +221,9 @@
   cursor: grab;
   background: radial-gradient(
     ellipse closest-side,
-    #dff9ed,
-    #a9e8cd 72%,
-    #7bd4b2
+    #f6fae7,
+    #dfefbb 72%,
+    #b5d890
   );
 }
 .pack-gallery .studio img {
@@ -657,7 +657,7 @@
 }
 .arch-band .heading p {
   max-width: 560px;
-  color: #dff8ee;
+  color: #eef7df;
   font-size: 17px;
 }
 .people {
@@ -692,7 +692,7 @@
   position: static;
   background: none;
   padding: 18px 8px 0;
-  color: #dff8ee;
+  color: #eef7df;
   font-size: 15.5px;
   font-weight: 600;
 }
@@ -704,7 +704,7 @@
 
 /* 7. Our Divisions — 4-Card Showcase Grid (Ref 213556, 213852) */
 .mint-band {
-  background: linear-gradient(180deg, var(--mint-wash) 0%, #effcf6 100%);
+  background: linear-gradient(180deg, var(--mint-wash) 0%, #f6faee 100%);
 }
 #divisions .divisions {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -870,7 +870,7 @@
 }
 input::placeholder,
 textarea::placeholder {
-  color: #467363;
+  color: #536250;
   opacity: 1;
 }
 

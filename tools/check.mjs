@@ -58,7 +58,8 @@ try {
     if (width === 390) {
       await page.getByRole("button", { name: /Menu/ }).click();
       await page.getByText("Why INJ", { exact: true }).click();
-      await page.waitForURL("**/#why");
+      await page.waitForURL("**/customers");
+      await page.goto("/");
       await page.evaluate(() => window.scrollTo(0, 0));
     }
   }
@@ -66,11 +67,7 @@ try {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.locator(".story.pinned").waitFor({ state: "detached" });
   assert.equal(await page.locator(".steps article:visible").count(), 3);
-  await page.getByRole("button", { name: "Next slide" }).click();
-  await page
-    .locator('figure[aria-hidden="false"]')
-    .getByText("Front label")
-    .waitFor();
+  await page.locator("#bulk-orders form").waitFor();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/divisions");
   for (const width of [1280, 390]) {

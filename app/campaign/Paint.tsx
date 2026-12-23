@@ -57,8 +57,8 @@ function Surface({ light }: { light: Light }) {
     phase: { value: 1 },
     palette: {
       value: [
-        0x031e17, 0x064e3b, 0x14532d, 0x2d8063, 0x0f766e, 0xa7c4a0, 0xd6bc83,
-        0xfff4d8, 0xfafaf5,
+        0x092619, 0x103c20, 0x164526, 0x387536, 0x1e5a39, 0xb6cba6, 0xf9cc50,
+        0xfffaf0, 0xfafaf5,
       ].map((n) =>
         new Vector3(n >> 16, (n >> 8) & 255, n & 255).divideScalar(255),
       ),

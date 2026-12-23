@@ -43,14 +43,10 @@ export function Buy({ featured = false }) {
       {featured && (
         <div className="purchase-summary">
           <span aria-live="polite">
-            {count} {count === 1 ? "pack" : "packs"} &middot; Total &#8377;
-            {(count * product.price).toLocaleString("en-IN")}
+            {count} {count === 1 ? "pack" : "packs"}
           </span>
           {qty > 0 && <button onClick={viewCart}>View cart ({qty})</button>}
         </div>
-      )}
-      {!featured && count > 1 && (
-        <strong>₹{count * product.price} total</strong>
       )}
     </div>
   );

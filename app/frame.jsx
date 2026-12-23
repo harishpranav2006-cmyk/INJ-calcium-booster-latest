@@ -2,13 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-const links = [
-  ["product", "Product"],
-  ["customers", "Who it’s for"],
-  ["divisions", "Divisions"],
-  ["about", "Our story"],
-  ["contact", "Contact"],
-];
+import { siteLinks } from "./navigation";
 function Logo({ onClick }) {
   return (
     <Link className="mark" onClick={onClick} href="/">
@@ -24,11 +18,11 @@ function Logo({ onClick }) {
 export function Header({ qty, setOpen }) {
   const [menu, toggle] = useState(false);
   const path = usePathname();
-  const nav = links.map(([id, title]) => (
+  const nav = siteLinks.map(([href, title]) => (
     <Link
-      key={id}
-      href={"/" + id}
-      aria-current={path === "/" + id ? "page" : undefined}
+      key={href}
+      href={href}
+      aria-current={path === href ? "page" : undefined}
       onClick={() => toggle(false)}
     >
       {title}
@@ -36,7 +30,12 @@ export function Header({ qty, setOpen }) {
   ));
   return (
     <>
-      <Link className="delivery-note" onClick={() => toggle(false)} href="/contact">
+      <Link
+        id="top"
+        className="delivery-note"
+        onClick={() => toggle(false)}
+        href="/contact"
+      >
         Delivery across Tiruvannamalai district <span>View coverage ↗</span>
       </Link>
       <header className="mast">
@@ -79,17 +78,91 @@ export function Header({ qty, setOpen }) {
     </>
   );
 }
-export function Footer() {
+export function Footer({ whatsapp = "" }) {
   return (
-    <footer>
-      <div className="wrap row">
-        <Logo />
-        <small>© {new Date().getFullYear()} INJ EXPORTS</small>
-        <Link href="/nutrition">Nutrition</Link>
-        <Link href="/faq">FAQ</Link>
-        <Link href="/gallery">Gallery</Link>
-        <Link href="/customer-login">Customer Login</Link>
-        <Link href="/admin-login">Admin Login</Link>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-banner">
+          <svg
+            className="footer-lines"
+            viewBox="0 0 800 180"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 22 }, (_, i) => (
+              <path
+                key={i}
+                d={`M0 ${220 - i * 4} C250 ${-140 + i * 11} 450 ${360 - i * 15} 800 ${-90 + i * 8}`}
+              />
+            ))}
+          </svg>
+          <div>
+            <div className="footer-label">INJ Exports</div>
+            <h2>Contact Us</h2>
+          </div>
+          <Link className="footer-cta" href="/contact">
+            Contact Us <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <div className="footer-links">
+          <div className="footer-identity">
+            <Link href="/" className="footer-signature">
+              <img src="/assets/logo.webp" width="72" height="52" alt="" />
+              INJ Exports
+            </Link>
+            <div className="footer-location">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.8" />
+              </svg>
+              <address>
+                1st Floor, Guna Topview Complex,
+                <br />
+                M.C. Road, Sathiyamangalam Village &amp; Post,
+                <br />
+                Anaicut Block, Vellore, Tamil Nadu 632114
+              </address>
+            </div>
+          </div>
+          <nav aria-label="Product links">
+            <strong>Product</strong>
+            <Link href="/product">Calcium Booster</Link>
+            <Link href="/product#preparation">How to prepare</Link>
+            <Link href="/nutrition">Nutrition facts</Link>
+            <Link href="/customers">Why INJ</Link>
+          </nav>
+          <nav aria-label="Company links">
+            <strong>Company</strong>
+            <Link href="/about">Our story</Link>
+            <Link href="/divisions">Divisions</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/faq">FAQs</Link>
+          </nav>
+          <div className="footer-help">
+            <strong>Delivery &amp; support</strong>
+            <div>Delivery across Tiruvannamalai district, Tamil Nadu.</div>
+            <Link href="/contact">Contact us ↗</Link>
+            {whatsapp && (
+              <a href={"https://wa.me/" + whatsapp}>WhatsApp enquiry ↗</a>
+            )}
+          </div>
+        </div>
+        <div className="footer-end">
+          <span>© {new Date().getUTCFullYear()} INJ Exports</span>
+          <Link href="/customer-login">Customer login</Link>
+          <Link href="/admin-login">Admin login</Link>
+          <a href="#top">
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

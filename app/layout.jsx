@@ -8,6 +8,7 @@ import {
 import "./utilities.css";
 import "./theme.css";
 import "./collection.css";
+import "./site-frame.css";
 import "lenis/dist/lenis.css";
 import "pannellum/build/pannellum.css";
 import Store from "./store";

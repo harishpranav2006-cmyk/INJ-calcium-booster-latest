@@ -102,7 +102,7 @@ try {
     );
     await p.screenshot({ path: ".tools/scene" + width + ".png" });
     if (width !== 1024) {
-      await p.locator("[data-reset]").click();
+      assert.equal(await p.locator(".inspection").count(), 0);
       await p.waitForTimeout(280);
       const shot = () =>
         p
@@ -117,10 +117,11 @@ try {
       await p.mouse.up();
       await p.waitForTimeout(220);
       assert.ok(front !== (await shot()), "Dragging should rotate jar");
-      await p.locator("[data-reset]").click();
       await p.waitForTimeout(270);
-      assert.ok(front === (await shot()), "Reset should restore front label");
-      await p.getByRole("button", { name: "Play", exact: true }).click();
+      assert.equal(await p.locator("[data-spin], .replay-intro").count(), 0);
+      const releasedFrame = await shot();
+      await p.waitForTimeout(700);
+      assert.notEqual(releasedFrame, await shot(), "Releasing the jar resumes rotation");
     }
     await p.getByText("Explore Product", { exact: false }).first().click();
     await p.waitForFunction(
@@ -158,22 +159,9 @@ try {
       await p.locator(".steps article").nth(1).waitFor({ state: "visible" });
       await p.waitForTimeout(1100);
       await p.screenshot({ path: ".tools/chapter.png" });
-      await p.evaluate(() =>
-        window.scrollTo(
-          0,
-          document
-            .querySelector(".showcase")
-            .parentElement.getBoundingClientRect().top +
-            scrollY +
-            innerHeight * 0.8,
-        ),
-      );
-      await p
-        .locator('figure[aria-hidden="false"]')
-        .getByText("Preparation instructions")
-        .waitFor();
-      await p.waitForTimeout(1050);
-      await p.screenshot({ path: ".tools/closeup.png" });
+      await p.locator("#bulk-orders").scrollIntoViewIfNeeded();
+      await p.locator("#bulk-orders form").waitFor();
+      await p.screenshot({ path: ".tools/bulk-orders.png" });
     }
     if (width === 390) {
       const urls = await p

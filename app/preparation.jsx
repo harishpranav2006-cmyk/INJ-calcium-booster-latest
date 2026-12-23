@@ -19,15 +19,15 @@ function Glass({ step }) {
         cy="108"
         rx="34"
         ry="4"
-        fill="#147453"
+        fill="var(--leaf)"
         stroke="none"
         opacity=".12"
       />
-      <path d="M34 44H86L78 104H42Z" fill="#a6dfd5" fillOpacity=".42" />
+      <path d="M34 44H86L78 104H42Z" fill="var(--silver)" fillOpacity=".42" />
       {step === 1 && (
         <path
           className="pour"
-          stroke="#76b9ae"
+          stroke="#73918a"
           strokeWidth="6"
           d="M62 29Q54 34 55 97"
         />
@@ -72,7 +72,7 @@ function Glass({ step }) {
       )}
       {step === 1 && (
         <>
-          <path d="M60 28L73 10L101 26L89 45Z" fill="#9addca" />
+          <path d="M60 28L73 10L101 26L89 45Z" fill="var(--acid)" />
           <path d="M60 28L58 19L73 10M69 16L97 32M58 19L63 13L78 5L73 10" />
         </>
       )}
@@ -90,7 +90,7 @@ function Glass({ step }) {
           <path d="M57 87L72 19H94" strokeWidth="4" />
           <path
             className="shine"
-            fill="#ffc55b"
+            fill="var(--brand-gold)"
             stroke="#ba7921"
             strokeWidth="1.5"
             d="M39 9Q39 23 28 23Q39 23 39 36Q39 23 50 23Q39 23 39 9ZM97 48L100 55L106 58L100 60L97 67L95 60L89 58L95 55Z"

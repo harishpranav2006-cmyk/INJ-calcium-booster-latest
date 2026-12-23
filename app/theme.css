@@ -1,26 +1,35 @@
 @import "./cart.css";
 :root {
-  --emerald: #047857;
-  --pine: #062e27;
-  --forest: #075946;
-  --midnight: #031a15;
-  --acid: #a7f3d0;
-  --mint-wash: #d8f7ea;
-  --aqua-wash: #dff6fa;
-  --mint-surface: #f4fbf8;
+  /* Logo greens, globe blue and gold with the jar's lime and silver. */
+  --brand-green: #043602;
+  --brand-navy: #052f4e;
+  --brand-lime: #8ad106;
+  --brand-gold: #f9cc50;
+  --ivory: #fffaf0;
+  --silver: #eef1ef;
+  --leaf: #235521;
+  --field-edge: #778474;
+  --emerald: #245d27;
+  --pine: #112f20;
+  --forest: var(--leaf);
+  --midnight: #092619;
+  --acid: #c7ed83;
+  --mint-wash: #e6f2d5;
+  --aqua-wash: #e8f1f6;
+  --mint-surface: #fafbf6;
   --white: #ffffff;
-  --sage: #8fd4bc;
-  --gold: #fde047;
-  --butter: #fefce8;
-  --teal-bright: #0d9488;
+  --sage: #b6cba6;
+  --gold: var(--brand-gold);
+  --butter: #fff4ce;
+  --teal-bright: #376725;
   --cream: var(--mint-surface);
-  --stone: #eafaf3;
+  --stone: var(--silver);
   --sand: var(--mint-wash);
   --ink: var(--pine);
   --dark-green: var(--pine);
   --light-green: var(--mint-wash);
   --light-green-border: var(--sage);
-  --text-muted: #1b4d3e;
+  --text-muted: #344f3e;
   --light-green-soft: var(--mint-surface);
 }
 * {
@@ -142,7 +151,7 @@ nav,
   border-bottom: 1.5px solid var(--sage);
 }
 .mast .row {
-  height: 82px;
+  height: 76px;
 }
 .mark {
   display: inline-flex;
@@ -277,7 +286,7 @@ h3 {
   margin: 10px 0;
 }
 .band {
-  padding-block: clamp(52px, 6vw, 92px);
+  padding-block: clamp(30px, 3.5vw, 56px);
 }
 .under {
   display: inline-flex;
@@ -392,7 +401,7 @@ tbody tr:nth-child(even) td {
 .story-band {
   background: linear-gradient(
     135deg,
-    #eafcf4 0%,
+    #f4fae8 0%,
     var(--aqua-wash) 55%,
     var(--mint-wash) 100%
   );
@@ -448,7 +457,7 @@ tbody tr:nth-child(even) td {
   height: 12px;
   margin: 20px auto 0;
   background: no-repeat center / contain
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 14' fill='none'%3E%3Cpath d='M3 10C14 2 24 2 36 8C48 14 58 14 69 5' stroke='%23047857' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 14' fill='none'%3E%3Cpath d='M3 10C14 2 24 2 36 8C48 14 58 14 69 5' stroke='%23245d27' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 .quote-card small {
   background: var(--mint-wash);
@@ -456,25 +465,24 @@ tbody tr:nth-child(even) td {
   border-color: var(--pine);
 }
 
-/* Dark FAQ Section — Outlined Display Header & White Dividers (Ref 214430) */
+/* Dark FAQ Section — Solid Display Header & White Dividers (Ref 214430) */
 .faq-band {
-  background: linear-gradient(180deg, var(--pine) 0%, #053d32 100%);
+  background: linear-gradient(180deg, var(--pine) 0%, var(--brand-navy) 100%);
   color: var(--white);
 }
 .faq-band small {
-  background: rgba(167, 243, 208, 0.14);
+  background: rgba(199, 237, 131, 0.14);
   color: var(--acid);
   border-color: var(--acid);
 }
 .faq-band .page-title {
-  color: transparent;
-  -webkit-text-stroke: 1.8px var(--acid);
+  color: var(--ivory);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   font-size: clamp(34px, 4.1vw, 58px);
 }
 .faq-band p {
-  color: #dff7ee;
+  color: #eff7df;
 }
 .faq-band .actions {
   margin-top: 24px;
@@ -495,11 +503,11 @@ tbody tr:nth-child(even) td {
 }
 .faq-list details {
   border-top: 0;
-  border-bottom: 1.5px solid rgba(167, 243, 208, 0.38);
+  border-bottom: 1.5px solid rgba(199, 237, 131, 0.38);
   padding-block: 20px;
 }
 .faq-list details:first-child {
-  border-top: 1.5px solid rgba(167, 243, 208, 0.38);
+  border-top: 1.5px solid rgba(199, 237, 131, 0.38);
 }
 summary {
   font-weight: 800;
@@ -526,7 +534,7 @@ details[open] > summary::after {
 }
 .faq-list details p {
   margin: 14px 0 4px;
-  color: #d7f5e9;
+  color: #eef5df;
   line-height: 1.65;
 }
 
@@ -628,48 +636,6 @@ form output {
 }
 
 /* Footer — Dark High-Contrast Band (Ref 213825) */
-footer {
-  background: var(--midnight);
-  color: var(--white);
-  border-top: 3px solid var(--emerald);
-  padding-block: 42px;
-  font-size: 14px;
-}
-footer .row {
-  flex-wrap: wrap;
-  gap: 16px 22px;
-}
-footer .mark {
-  background: var(--white);
-  padding: 6px 14px;
-  border-radius: 16px;
-  border: 2px solid var(--acid);
-}
-footer .mark img {
-  mix-blend-mode: normal;
-}
-footer small {
-  background: transparent;
-  border: 0;
-  color: var(--acid);
-  padding: 0;
-  margin-right: auto;
-}
-footer .row > a:not(.mark) {
-  border: 1.5px solid rgba(167, 243, 208, 0.55);
-  border-radius: 999px;
-  padding: 9px 18px;
-  font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--white);
-}
-footer .row > a:not(.mark):hover {
-  background: var(--emerald);
-  border-color: var(--acid);
-  color: var(--white);
-}
 
 /* Login Page (Ref 214322) */
 .login-page {
@@ -861,10 +827,7 @@ footer .row > a:not(.mark):hover {
       5px 6px 0 var(--mint-wash),
       5px 6px 0 2px var(--emerald);
   }
-  .faq-band .page-title {
-    color: var(--acid);
-    -webkit-text-stroke: 0;
-  }
+
   summary {
     font-size: 16px;
   }
@@ -878,14 +841,8 @@ footer .row > a:not(.mark):hover {
     box-shadow: 4px 5px 0 var(--emerald);
   }
 
-  footer .row {
-    justify-content: flex-start;
-  }
-  footer small {
-    width: 100%;
-    order: 10;
-    margin-top: 8px;
-  }
+
+
 }
 
 @media (max-width: 380px) {
@@ -909,5 +866,14 @@ footer .row > a:not(.mark):hover {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+@media (min-width: 941px) and (max-width: 1150px) {
+  .mast .row > nav {
+    gap: 1.2vw;
+  }
+  .mast nav a {
+    font-size: 12px;
+    white-space: nowrap;
   }
 }

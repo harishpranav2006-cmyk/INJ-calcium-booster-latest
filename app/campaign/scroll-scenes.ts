@@ -1,6 +1,5 @@
 ﻿import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { chapters, photos } from "./content";
+import { chapters } from "./content";
 
 // Draw only while scrolling. Keep the original image until the first GPU frame.
 export function chapterCamera(
@@ -30,7 +29,7 @@ export function chapterCamera(
     try {
       const { pack } = await import("../pack");
       if (disposed) return;
-      const scene = await pack(canvas, "/assets/logo.webp", true);
+      const scene = await pack(canvas, "/assets/inj-jar.jpg", true);
       if (disposed) return scene.dispose();
       model = scene;
       draw();
@@ -49,14 +48,14 @@ export function chapterCamera(
   );
   observer.observe(section);
   canvas.addEventListener("webglcontextlost", fallback);
-  // The existing studio model places the mixing guide a quarter turn from the front.
+  // Turn through the label and settle near the front for each audience.
   timeline
     .to(
       view,
       {
         rim: chapters[1].rim,
         lightX: -3.5,
-        angle: Math.PI / 2,
+        angle: Math.PI * 1.94,
         tilt: 0.04,
         distance: 7.36,
         duration: 1.02,
@@ -70,7 +69,7 @@ export function chapterCamera(
       {
         rim: chapters[2].rim,
         lightX: 2.4,
-        angle: Math.PI * 2,
+        angle: Math.PI * 4,
         tilt: 0,
         distance: 8.25,
         duration: 1.12,
@@ -85,26 +84,4 @@ export function chapterCamera(
     canvas.removeEventListener("webglcontextlost", fallback);
     fallback();
   };
-}
-
-export function galleryScroll(root: HTMLElement) {
-  const gallery = root.querySelector<HTMLElement>(".showcase")!;
-  const reel = gallery.querySelector<HTMLElement>(".reel")!;
-  let current = 0;
-  const trigger = ScrollTrigger.create({
-    trigger: gallery,
-    start: "top 76px",
-    pin: true,
-    end: () => "+=" + Math.round(innerHeight * 1.35),
-    onUpdate: ({ progress }) => {
-      const frame = Math.min(
-        photos.length - 1,
-        Math.floor(progress * photos.length),
-      );
-      if (frame === current) return;
-      current = frame;
-      reel.dispatchEvent(new CustomEvent("inj:frame", { detail: frame }));
-    },
-  });
-  return () => trigger.kill();
 }

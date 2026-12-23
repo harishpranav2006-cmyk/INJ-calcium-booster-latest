@@ -1,11 +1,7 @@
-import config from "../../public/data/site-config.json";
-const { product } = config;
 export const questions = [
   [
-    "How much does a pack cost?",
-    "One 250 g pack costs ₹" +
-      product.price +
-      ". Each pack makes ten 25 g portions.",
+    "How many servings are in a pack?",
+    "Each 250 g pack makes ten 25 g servings.",
   ],
   [
     "How do I mix INJ Calcium Booster?",

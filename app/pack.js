@@ -1,8 +1,8 @@
 import * as T from "three";
 export async function pack(canvas, source, studio = false) {
-  const logo = new Image();
-  logo.src = source;
-  await logo.decode();
+  const photo = new Image();
+  photo.src = source;
+  await photo.decode();
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -20,23 +20,15 @@ export async function pack(canvas, source, studio = false) {
   paint.width = 3072;
   paint.height = 1000;
   const c = paint.getContext("2d");
-  c.fillStyle = "#effbf6";
-  c.fillRect(0, 0, 3072, 1000);
-  c.fillStyle = "#408a73";
-  for (const y of [15, 970]) c.fillRect(0, y, 3072, 10);
-  c.globalCompositeOperation = "multiply";
-  c.drawImage(logo, 1366, 55, 340, 226);
-  c.globalCompositeOperation = "source-over";
+  // Unwrap the photographed label around the front of the cylinder.
+  c.fillStyle = "#78b90b";
+  c.fillRect(0, 0, paint.width, paint.height);
   c.textAlign = "center";
-  for (const [txt, y, font, color] of [
-    ["CALCIUM", 447, "bold 144px Georgia", "#063e32"],
-    ["BOOSTER", 588, "bold 134px Georgia", "#063e32"],
-    ["N U T R I T I O N   P O W D E R", 705, "bold 32px Arial", "#205e4f"],
-    ["250 g", 886, "bold 60px Georgia", "#133e32"],
-  ]) {
-    c.fillStyle = color;
-    c.font = font;
-    c.fillText(txt, 1536, y);
+  for (let i = -560; i < 560; i++) {
+    const a = (i * Math.PI) / 1120;
+    const x = 560 + 349 * Math.sin(a);
+    const y = 480 + 54 * Math.cos(a);
+    c.drawImage(photo, x, y, 2, 633 + 26 * Math.cos(a), 1536 + i, 0, 1, 1000);
   }
 
   // The back panel wraps across the cylindrical texture seam.
@@ -87,14 +79,27 @@ export async function pack(canvas, source, studio = false) {
   const label = new T.CanvasTexture(paint);
   label.colorSpace = T.SRGBColorSpace;
   label.anisotropy = 8;
-  const pine = new T.MeshStandardMaterial({
-    color: 0x074839,
-    roughness: studio ? 0.41 : 0.32,
-  });
+  function band(y, height) {
+    const strip = document.createElement("canvas");
+    strip.width = 1024;
+    strip.height = height;
+    const ctx = strip.getContext("2d");
+    ctx.drawImage(photo, 260, y, 600, height, 0, 0, 1024, height);
+    const map = new T.CanvasTexture(strip);
+    map.colorSpace = T.SRGBColorSpace;
+    map.wrapS = T.MirroredRepeatWrapping;
+    map.repeat.x = 4;
+    map.offset.x = 0.5;
+    return new T.MeshBasicMaterial({ map });
+  }
+  const powder = band(466, 37);
+  powder.map.wrapT = T.MirroredRepeatWrapping;
+  powder.map.repeat.y = 17;
+  const steel = band(181, 192);
   const trim = new T.MeshStandardMaterial({
-    color: 0xbce1d7,
-    metalness: studio ? 0.08 : 0.48,
-    roughness: studio ? 0.38 : 0.23,
+    color: 0xd4d1ce,
+    metalness: 0.28,
+    roughness: 0.32,
   });
   function mesh(g, m, y = 0, parent = jar) {
     const o = new T.Mesh(g, m);
@@ -102,53 +107,28 @@ export async function pack(canvas, source, studio = false) {
     parent.add(o);
     return o;
   }
-  const profile = [
-    [0, -1.68],
-    [1.08, -1.68],
-    [1.18, -1.66],
-    [1.235, -1.59],
-    [1.25, -1.5],
-    [1.25, 1.05],
-    [1.235, 1.13],
-    [1.18, 1.2],
-    [1.06, 1.27],
-    [1.06, 1.48],
-    [0.98, 1.48],
-    [0.98, 1.34],
-    [0, 1.34],
-  ];
+  const body = new T.CylinderGeometry(1.08, 1.08, 2.58, 160);
+  mesh(body, powder, -0.49);
   mesh(
-    new T.LatheGeometry(
-      profile.map((p) => new T.Vector2(...p)),
-      128,
-    ),
-    pine,
-  );
-  mesh(
-    new T.CylinderGeometry(1.255, 1.255, 2.13, 160, 1, true),
-    new T.MeshStandardMaterial({ map: label, roughness: 0.6 }),
-    -0.21,
+    new T.CylinderGeometry(1.085, 1.085, 1.97, 160, 1, true),
+    new T.MeshBasicMaterial({ map: label }),
+    -0.46,
   ).rotation.y = Math.PI;
   const lid = new T.Group();
   jar.add(lid);
   mesh(
-    new T.CylinderGeometry(0.98, 0.98, 0.02, 96),
-    new T.MeshStandardMaterial({ color: 0xffefd2, roughness: 1 }),
-    1.35,
+    new T.CylinderGeometry(1.09, 1.09, 0.82, 160),
+    [steel, trim, trim],
+    1.32,
+    lid,
   );
-  for (const [r, y, h, m] of [
-    [1.18, 1.53, 0.42, pine],
-    [1.19, 1.31, 0.065, trim],
-    [1.17, 1.75, 0.04, trim],
-    [1.23, -1.56, 0.04, trim],
-  ])
-    mesh(new T.CylinderGeometry(r, r, h, 128), m, y, y > 0 ? lid : jar);
-  for (let i = 0; i < 128; i++) {
-    const a = (i * Math.PI) / 64;
-    const rib = mesh(new T.BoxGeometry(0.019, 0.33, 0.022), pine, 1.54, lid);
-    rib.position.x = Math.sin(a) * 1.18;
-    rib.position.z = Math.cos(a) * 1.18;
-    rib.rotation.y = a;
+  for (const y of [0.91, 1.73]) {
+    mesh(new T.TorusGeometry(1.067, 0.024, 12, 128), trim, y, lid).rotation.x =
+      Math.PI / 2;
+  }
+  for (const y of [-1.77, 0.78, 0.85]) {
+    mesh(new T.TorusGeometry(1.04, 0.041, 12, 128), trim, y).rotation.x =
+      Math.PI / 2;
   }
   scene.add(
     new T.HemisphereLight(
@@ -202,8 +182,11 @@ export async function pack(canvas, source, studio = false) {
     dispose() {
       scene.traverse((o) => {
         o.geometry?.dispose();
-        o.material?.dispose();
+        if (o.material && !Array.isArray(o.material)) o.material.dispose();
       });
+      powder.map.dispose();
+      steel.map.dispose();
+      steel.dispose();
       label.dispose();
       renderer.dispose();
     },

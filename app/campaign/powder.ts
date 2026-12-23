@@ -20,12 +20,70 @@ function powderBrush(seed: number) {
     const r = 0.35 + random() ** 3 * 1.9;
     ctx.fillStyle = "rgba(126,99,56,.25)";
     ctx.fillRect(x, y + 0.8, r, r);
-    ctx.fillStyle = i % 4 ? "rgba(255,249,229,.94)" : "rgba(228,203,150,.8)";
+    ctx.fillStyle = i % 4 ? "rgba(163,186,56,.94)" : "rgba(101,132,20,.8)";
     ctx.beginPath();
     ctx.arc(x, y, r * 0.7, 0, Math.PI * 2);
     ctx.fill();
   }
   return sprite;
+}
+// The foreground jar masks each disc as it crosses the lip.
+function drawTablets(
+  ctx: CanvasRenderingContext2D,
+  time: number,
+  width: number,
+  height: number,
+  cx: number,
+  lip: number,
+) {
+  const radius = Math.min(width, height) * 0.025;
+  const reach = Math.min(width * 0.43, height * 0.65);
+  ctx.save();
+  for (let i = 0; i < 12; i++) {
+    const side = i % 2 ? 1 : -1;
+    const row = Math.floor(i / 2);
+    const spread = smooth((time - 0.18 - row * 0.046) / 0.94);
+    const fall = clamp((time - 1.56 - i * 0.046) / 0.78);
+    if (!spread || fall === 1) continue;
+    const travel = 1 - (1 - fall) ** 2;
+    const startY = height * (0.49 + spread * (row - 2.5) * 0.109);
+    const x =
+      cx +
+      side *
+        (reach * (0.96 - 0.15 * Math.abs(row - 2.5)) * spread * (1 - travel) +
+          radius * travel);
+    const y =
+      startY +
+      (lip + radius * 1.5 - startY) * fall * fall -
+      Math.sin(Math.PI * fall) *
+        Math.max(0, startY - lip + height * 0.13) *
+        0.67;
+    const r =
+      radius *
+      (0.82 + 0.18 * Math.cos(i)) *
+      Math.sqrt(spread) *
+      (1 - 0.32 * fall);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(side * (spread * 2.4 + fall * 4 + row + time * 0.6));
+    ctx.scale(1, 0.75 + 0.21 * Math.sin(i + time * 4));
+    ctx.globalAlpha = smooth((1 - fall) * 7);
+    ctx.fillStyle = "#527219";
+    ctx.beginPath();
+    ctx.arc(0, r * 0.24, r, 0, 2 * Math.PI);
+    ctx.fill();
+    const face = ctx.createLinearGradient(0, -r, 0, r);
+    face.addColorStop(0, "#c2d665");
+    face.addColorStop(1, "#738d22");
+    ctx.fillStyle = face;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#74862c";
+    ctx.fillRect(-r * 0.84, -r * 0.05, r * 1.68, r * 0.1);
+    ctx.restore();
+  }
+  ctx.restore();
 }
 export function powderScene(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>(".powder")!;
@@ -138,6 +196,8 @@ export function powderScene(root: HTMLElement) {
         ctx.drawImage(brushes[i % 4], dx - size / 2, dy - size / 2, size, size);
       }
     }
+    if (time < 2.86)
+      drawTablets(ctx, time, width, height, cx, top + 0.245 * box.height);
     if (time > 2.86) {
       const count = mobile ? 12 : 24;
       for (let i = 0; i < count; i++) {

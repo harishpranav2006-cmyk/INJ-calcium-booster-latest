@@ -100,7 +100,10 @@ export async function POST(req) {
     const values = fields.map((k) =>
       typeof body[k] === "string" ? body[k].trim() : "",
     );
-    if (values.some((v, i) => !v && fields[i] !== "companyName"))
+    const optional = ["companyName"];
+    if (["Calcium Booster bulk order", "General enquiry"].includes(body.subject))
+      optional.push("lastName");
+    if (values.some((v, i) => !v && !optional.includes(fields[i])))
       return fail("Please complete all required fields.");
     const referenceId =
       "INJ-ENQ-" +

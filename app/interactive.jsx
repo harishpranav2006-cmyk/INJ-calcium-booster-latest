@@ -7,9 +7,9 @@ export function People() {
   return (
     <div className="people">
       {[
-        ["3757376", "Women", "Strength training before work."],
-        ["2294361", "Adults 30+", "A quick bodyweight workout."],
+        ["3757376", "Women 30+", "Strength training before work."],
         ["3764011", "Athletes", "A morning at the track."],
+        ["8795582", "Older adults", "A jog together outdoors."],
       ].map(([id, title, text]) => (
         <motion.figure
           key={id}
