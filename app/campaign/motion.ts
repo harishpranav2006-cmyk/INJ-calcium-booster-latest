@@ -1,4 +1,3 @@
-import { journey } from "./journey";
 import { chapterCamera } from "./scroll-scenes";
 import { startTurntable } from "./turntable";
 import { opening } from "./opening";
@@ -97,8 +96,7 @@ export function useCampaignMotion(
           ease: "sine.inOut",
         });
         let holding = false;
-        const pose = journey(el, light);
-        const stop = startTurntable(el, pose, (paused) => {
+        const stop = startTurntable(el, (paused) => {
           holding = paused;
           float.paused(paused);
         });
@@ -141,7 +139,6 @@ export function useCampaignMotion(
           });
         });
         return () => {
-          pose.dispose();
           stop();
           dispose();
         };

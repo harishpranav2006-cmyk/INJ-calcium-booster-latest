@@ -20,26 +20,10 @@ export default function ProductFeature() {
   }
   return (
     <section
-      id="product-gallery"
+      id="about-product"
       className="editorial shop-feature grid items-center"
       aria-labelledby="shop-title"
     >
-      <div className="details-strip">
-        {["angle", "side", "back"].map((name, i) => (
-          <figure key={name}>
-            <Image
-              unoptimized
-              width={600}
-              height={550}
-              alt={scenes[i + 1][2]}
-              src={"/assets/" + name + ".png"}
-            />
-            <figcaption>
-              {["The packaging", "Preparation", "Nutrition facts"][i]}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
       <div
         role="group"
         aria-label="Product photos"
