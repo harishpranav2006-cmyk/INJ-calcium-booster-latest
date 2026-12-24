@@ -188,3 +188,325 @@
     transition: none;
   }
 }
+
+.journey {
+  position: relative;
+  display: flow-root;
+  margin-top: -76px;
+}
+.campaign .journey .cover {
+  margin: 0;
+}
+.journey.playing::after {
+  content: "";
+  display: block;
+  height: 390svh;
+}
+.playing .cover {
+  position: sticky;
+  top: 0;
+}
+#about-product {
+  position: absolute;
+  top: 100%;
+}
+.playing #about-product {
+  top: 17%;
+}
+.ritual,
+.milk-film,
+.wash {
+  display: none;
+}
+.playing :is(.ritual, .milk-film, .wash) {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+.wash {
+  inset: 0;
+  background: #d6bc83;
+  opacity: 0;
+}
+.fluid:has(canvas) ~ .wash {
+  display: none;
+}
+.ritual {
+  inset: 0;
+  color: #031e17;
+}
+.ritual > div {
+  position: absolute;
+  top: 53%;
+  left: 7%;
+  translate: 0 -50%;
+  width: 46%;
+}
+.ritual > div:nth-child(n + 3) {
+  color: #fff4d8;
+  text-shadow: 0 2px 16px #031e17aa;
+}
+.ritual small,
+.details-strip figcaption {
+  font: 700 11px/1.5 sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ritual small:before {
+  content: "";
+  display: inline-block;
+  width: 3em;
+  height: 1px;
+  vertical-align: middle;
+  background: currentColor;
+  margin-right: 1em;
+}
+.campaign .ritual h2,
+.campaign .milk-end h2 {
+  font:
+    400 min(7.9vw, 13svh)/0.94 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 0.26em 0;
+  text-transform: none;
+}
+.ritual span {
+  display: block;
+  overflow: hidden;
+  padding: 0.03em 0.1em 0.13em 0;
+  margin-bottom: -0.12em;
+}
+.ritual i {
+  display: block;
+  font-style: normal;
+}
+.ritual span:nth-child(2) i,
+.milk-end em {
+  font-style: italic;
+  color: #14532d;
+}
+.ritual p {
+  max-width: 29ch;
+  font-size: clamp(18px, 1.6vw, 32px);
+  line-height: 1.45;
+}
+.milk-film {
+  height: min(73%, 48vw);
+  width: auto;
+  top: 54%;
+  left: 73%;
+  translate: -50% -50%;
+  background: center/cover url(/assets/pour.jpg);
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+}
+.campaign .shop-feature {
+  background: #fafaf5;
+  padding-block: 6vw;
+  row-gap: 5vw;
+}
+.campaign .lifestyle-stage {
+  border-radius: 0;
+  --tone: #064e3b;
+}
+.details-strip {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.12fr 0.82fr 1fr;
+  gap: 1.5vw;
+  overflow: hidden;
+}
+.details-strip figure {
+  position: relative;
+  overflow: hidden;
+  background: #d6bc83;
+  margin: 0;
+  height: 34vw;
+}
+.details-strip figure:nth-child(2) {
+  background: #a7c4a0;
+  margin-top: 4vw;
+}
+.details-strip figure:last-child {
+  background: #fff4d8;
+}
+.details-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.5) rotate(-9deg);
+}
+.details-strip figure:nth-child(2) img {
+  transform: scale(1.9) rotate(7deg);
+}
+.details-strip figure:first-child img {
+  transform: scale(2.2) translateY(12%) rotate(-14deg);
+}
+.details-strip figcaption {
+  position: absolute;
+  bottom: 0;
+  background: #031e17;
+  color: #fff4d8;
+  padding: 1em;
+}
+.milk-end {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(500px, 60vw, 90svh);
+  background: #fff4d8;
+}
+.milk-end img:first-child {
+  object-fit: cover;
+  object-position: 25% center;
+  z-index: -2;
+}
+.milk-end:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #fff4d8 0%,
+    #fff4d8e0 28%,
+    transparent 56%
+  );
+  z-index: -1;
+}
+.milk-end img:last-of-type {
+  position: absolute;
+  height: 64%;
+  width: auto;
+  left: 78%;
+  bottom: 4%;
+  translate: -50%;
+  filter: drop-shadow(0 20px 14px #031e1766);
+}
+.campaign .milk-end h2 {
+  position: absolute;
+  width: 40%;
+  left: 5%;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: min(6vw, 10svh);
+  color: #031e17;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .journey {
+    margin-top: -64px;
+  }
+  .journey.playing::after {
+    height: 230svh;
+  }
+  .playing #about-product {
+    top: 15%;
+  }
+  .ritual > div {
+    top: 13%;
+    translate: none;
+    width: 90%;
+    left: 5%;
+    text-align: center;
+  }
+  .campaign .ritual h2 {
+    font-size: min(13vw, 6.7svh);
+  }
+  .ritual small {
+    font-size: 10px;
+  }
+  .ritual p {
+    font-size: 16px;
+    margin: auto;
+  }
+  .milk-film {
+    left: 59%;
+    top: 70%;
+    height: min(49%, 100vw);
+  }
+  .details-strip {
+    gap: 3px;
+  }
+  .details-strip figure {
+    height: 53vw;
+  }
+  .details-strip figcaption {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    padding: 0.75em 0.35em;
+  }
+  .milk-end img:first-child {
+    object-position: 56% center;
+    top: 22% !important;
+    height: 78% !important;
+  }
+  .milk-end:before {
+    background: linear-gradient(#fff4d8 23%, transparent 50%);
+  }
+  .campaign .milk-end h2 {
+    top: 6%;
+    width: 90%;
+    translate: none;
+    font-size: 10vw;
+  }
+  .milk-end img:last-of-type {
+    height: 44%;
+    left: 76%;
+  }
+}
+.campaign .fluid {
+  --shade: 1;
+}
+.campaign .fluid:after {
+  opacity: var(--shade);
+}
+.campaign .ritual small {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  box-shadow: none;
+}
+.grain-wave {
+  display: none;
+}
+.playing .fluid:not(:has(canvas)) ~ .grain-wave {
+  display: block;
+  position: absolute;
+  top: 38%;
+  left: -15%;
+  width: 130%;
+  max-width: none;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .playing .wash {
+    background-image: radial-gradient(
+      ellipse at 60% 64%,
+      #fff4d840,
+      transparent 65%
+    );
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .campaign .journey.playing .cover {
+    min-height: 100svh;
+  }
+  .playing .ritual > div {
+    top: 56%;
+    left: 4%;
+    translate: 0 -50%;
+    width: 44%;
+    text-align: left;
+  }
+  .playing .ritual h2 {
+    font-size: 10svh;
+  }
+  .playing .ritual p {
+    font-size: 14px;
+  }
+  .playing .milk-film {
+    height: 70%;
+    left: 75%;
+    top: 57%;
+  }
+}

@@ -87,51 +87,114 @@ export default function Campaign({ whatsapp }: { whatsapp?: string }) {
         Skip Intro
       </button>
       <main>
-        <section className="cover relative overflow-hidden">
-          <FluidCanvasBackground light={light} />
-          <canvas className="powder" aria-hidden="true" />
-          <div className="cover-art">
-            <h1 aria-label="INJ Calcium Booster">
-              {["Calcium", "Booster"].map((word) => (
-                <span className="hero-word" aria-hidden="true" key={word}>
-                  {Array.from(word, (letter, i) => (
-                    <b key={i}>
-                      <i>{letter}</i>
-                      {[0, 1, 2, 3].map((n) => (
-                        <em className="shard" data-letter={letter} key={n} />
-                      ))}
-                    </b>
+        <div className="journey">
+          <div id="about-product" />{" "}
+          <section className="cover relative overflow-hidden">
+            <FluidCanvasBackground light={light} />
+            <canvas className="powder" aria-hidden="true" />
+            <div className="wash" />
+            <canvas
+              className="grain-wave"
+              width="960"
+              height="420"
+              aria-hidden="true"
+            />
+            <div className="ritual">
+              <div>
+                <small>01 &nbsp; / &nbsp; INJ Calcium Booster</small>
+                <h2>
+                  {["Meet your", "everyday", "nutrition."].map((line) => (
+                    <span key={line}>
+                      <i>{line}</i>
+                    </span>
                   ))}
-                </span>
-              ))}
-            </h1>
-            <div className="hero-pack">
-              <div className="assembly">
-                <div className="jar">
-                  <Pack priority />
-                  <canvas className="turntable" aria-hidden="true" />
-                  <div className="jar-lid" aria-hidden="true">
+                </h2>
+              </div>
+              <div>
+                <small>02 &nbsp; / &nbsp; Inside the jar</small>
+                <h2>
+                  Nutrition
+                  <br />
+                  powder.
+                </h2>
+                <p>250 g per jar</p>
+              </div>
+              <div>
+                <small>03 &nbsp; / &nbsp; One serving</small>
+                <h2>25 g</h2>
+                <p>10 servings per jar</p>
+              </div>
+              <div>
+                <small>04 &nbsp; / &nbsp; Preparation</small>
+                <h2>
+                  Morning
+                  <br />
+                  milk.
+                </h2>
+                <p>Stir 25 g of powder into 250 ml of milk for one serving.</p>
+              </div>
+            </div>
+            <canvas
+              className="milk-film"
+              width="340"
+              height="480"
+              aria-hidden="true"
+            />
+            <div className="cover-art">
+              <h1 aria-label="INJ Calcium Booster">
+                {["Calcium", "Booster"].map((word) => (
+                  <span className="hero-word" aria-hidden="true" key={word}>
+                    {Array.from(word, (letter, i) => (
+                      <b key={i}>
+                        <i>{letter}</i>
+                        {[0, 1, 2, 3].map((n) => (
+                          <em className="shard" data-letter={letter} key={n} />
+                        ))}
+                      </b>
+                    ))}
+                  </span>
+                ))}
+              </h1>
+              <div className="hero-pack">
+                <div className="assembly">
+                  <div className="jar">
                     <Pack priority />
+                    <canvas className="turntable" aria-hidden="true" />
+                    <div className="jar-lid" aria-hidden="true">
+                      <Pack priority />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div className="baseline flex items-center justify-between">
-            <p>{tagline}</p>
-            <a
-              className="cue"
-              href="#about-product"
-              aria-label="Scroll to introduction"
-            >
-              ↓
-            </a>
-            <a className="pill" href="#about-product">
-              Explore Product <span>↘</span>
-            </a>
-          </div>
-        </section>
+            <div className="baseline flex items-center justify-between">
+              <p>{tagline}</p>
+              <a
+                className="cue"
+                href="#about-product"
+                aria-label="Scroll to introduction"
+              >
+                ↓
+              </a>
+              <a className="pill" href="#about-product">
+                Explore Product <span>↘</span>
+              </a>
+            </div>
+          </section>
+        </div>
         <ProductFeature />
+        <section className="milk-end">
+          <Image
+            fill
+            unoptimized
+            src="/assets/breakfast.jpg"
+            alt="Stirring a glass at breakfast"
+          />
+          <Pack />
+          <h2>
+            A simple addition to your <em>morning milk.</em>
+          </h2>
+        </section>
         <section id="why" className="story" style={chapterStyle(chapters[0])}>
           <div className="story-art">
             <div className="chapter-pack">

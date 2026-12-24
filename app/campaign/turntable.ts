@@ -1,5 +1,6 @@
 ﻿export function startTurntable(
   root: HTMLElement,
+  pose: { turn: number; open: number },
   onPause: (paused: boolean) => void,
 ) {
   const pack = root.querySelector<HTMLElement>(".hero-pack")!;
@@ -82,19 +83,30 @@
       return;
     }
     const delta = previous ? Math.min(70, now - previous) : 0;
-    if (!paused) elapsed += delta;
+    if (!paused && !pose.turn) elapsed += delta;
     previous = now;
     // Ease through the back panel, then linger on the front label.
-    const turn = (elapsed * Math.PI) / 8000;
-    if (!paused)
-      angle += ((delta * Math.PI) / 8000) * (1 - 0.78 * Math.cos(turn));
+    const cycle = (elapsed * Math.PI) / 8000;
+    if (!paused && !pose.turn)
+      angle += ((delta * Math.PI) / 8000) * (1 - 0.78 * Math.cos(cycle));
     const step = delta / 850;
     progress = target
       ? Math.min(1, progress + step)
       : Math.max(0, progress - step);
     const lift = progress * progress * (3 - 2 * progress);
-    model.setOpening(lift);
-    model.draw(0, angle, tilt * (1 - lift), 8.25 + lift * 1.65);
+    const { turn, open } = pose;
+    const raised = lift * (1 - turn) + open;
+    const rotation =
+      angle +
+      turn * (Math.round(angle / (2 * Math.PI)) * 2 * Math.PI - angle + 0.22) +
+      Math.sin(turn * Math.PI) * 1.6;
+    model.setOpening(raised);
+    model.draw(
+      0,
+      rotation,
+      tilt * (1 - lift) * (1 - turn) + open * 0.26,
+      8.25 + raised * 1.65 - turn * 0.28,
+    );
     pack.classList.add("rotating");
     if (!paused || progress !== target) frame = requestAnimationFrame(draw);
   }

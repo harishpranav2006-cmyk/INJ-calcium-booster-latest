@@ -3,7 +3,12 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 const Paint = dynamic(() => import("./Paint"), { ssr: false });
-export type Light = { intensity: number; phase: number };
+export type Light = {
+  intensity: number;
+  phase: number;
+  wash?: number;
+  wave?: number;
+};
 export function FluidCanvasBackground({ light }: { light: Light }) {
   const host = useRef<HTMLDivElement>(null);
   const [enabled, set] = useState(false);
