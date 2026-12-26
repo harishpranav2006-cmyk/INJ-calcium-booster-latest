@@ -1,0 +1,86 @@
+﻿.about p {
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  max-width: 58ch;
+}
+
+.intro {
+  background: var(--mint-wash);
+}
+
+.intro h1 {
+  font-size: clamp(2.25rem, 4.2vw, 4.5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.jar {
+  width: min(100%, 440px);
+  height: auto;
+  justify-self: center;
+  border-radius: 50% 50% 24px 24px;
+  box-shadow: 0 8px var(--gold);
+}
+
+.pair,
+.why,
+.commitment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  padding-block: clamp(24px, 3vw, 48px);
+}
+
+.why,
+.commitment {
+  border-top: 1px solid var(--sage);
+}
+
+.about h2 {
+  margin-top: 0;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+.about a {
+  margin-top: 16px;
+}
+
+.belief {
+  background: var(--midnight);
+  color: var(--ivory);
+  text-align: center;
+}
+
+.belief h2 {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+.belief blockquote {
+  color: inherit;
+  font-size: clamp(2rem, 4vw, 4rem);
+  text-wrap: balance;
+}
+
+.belief p {
+  margin: 24px auto 0;
+}
+
+@media (max-width: 800px) {
+  .intro > div,
+  .pair,
+  .why,
+  .commitment {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .jar {
+    max-width: 320px;
+  }
+
+  .about h2 {
+    margin-bottom: 10px;
+  }
+}

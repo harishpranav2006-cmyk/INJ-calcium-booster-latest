@@ -1023,3 +1023,44 @@
 @media (max-width: 540px) {
   #bulk-orders form { grid-template-columns: minmax(0,1fr); gap: 14px; }
 }
+
+.campaign .founder {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  align-items: center;
+  gap: 8vw;
+  padding: clamp(56px, 7vw, 120px) 8vw;
+  background: radial-gradient(ellipse at top left, #2d8063, transparent 60%), var(--midnight);
+  color: var(--paper);
+}
+.founder figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 15 / 16;
+  border-radius: 50% 50% 0 0;
+  overflow: hidden;
+  box-shadow: -10px 10px 0 var(--champagne);
+}
+.founder img { object-fit: cover; }
+.founder .eyebrow, .founder a { color: var(--champagne); }
+.campaign .founder h2 { margin: 18px 0 8px; }
+.founder strong { font-size: clamp(18px, 1.5vw, 26px); }
+.campaign .founder p {
+  color: var(--paper);
+  margin: 1.2em 0;
+  font-size: clamp(16px, 1.2vw, 22px);
+  line-height: 1.65;
+  max-width: 50ch;
+}
+.founder a {
+  display: inline-block;
+  font-weight: 800;
+  padding: 8px 0;
+  border-bottom: 1px solid currentColor;
+}
+.founder a:hover { color: var(--paper); }
+@media (max-width: 767px) {
+  .campaign #about { scroll-margin-top: 64px; }
+  .campaign .founder { grid-template-columns: 1fr; gap: 40px; }
+  .founder figure { width: min(74%, 300px); margin: auto; }
+}
